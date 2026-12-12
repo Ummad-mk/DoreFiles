@@ -62,6 +62,7 @@ mod keymap_editor;
 mod last_window;
 mod launch_prefetch;
 mod logfile;
+mod mascot;
 mod layouts;
 pub mod look;
 mod image_cache;
