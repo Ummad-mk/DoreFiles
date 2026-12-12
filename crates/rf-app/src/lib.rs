@@ -64,6 +64,7 @@ mod launch_prefetch;
 mod logfile;
 mod mascot;
 mod mascot_sound;
+mod mascot_view;
 mod layouts;
 pub mod look;
 mod image_cache;
