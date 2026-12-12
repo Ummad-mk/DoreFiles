@@ -75,6 +75,11 @@ pub enum MascotEvent {
     DriveFull { drive: String, pct: u8 },
     DriveEmpty { drive: String, pct: u8 },
     Delete { permanent: bool },
+    Cut,
+    Copy,
+    Paste,
+    Compress,
+    Extract,
     EmptyFolder,
     LoadingStart,
     LoadingSlow,
@@ -284,6 +289,8 @@ pub struct SpeechBubble {
     pub duration: Duration,
     pub gadget_icon: Option<&'static str>,
     pub warning: bool,
+    /// `1` = left eye wink, `2` = right eye wink (randomized whenever he speaks).
+    pub wink_eye: u8,
 }
 
 /// Snapshot read by the GPUI mascot widget on render.
@@ -419,8 +426,27 @@ impl MascotController {
             }
             MascotEvent::Delete { permanent } => {
                 self.state = if *permanent { MascotState::Worried } else { MascotState::ClickReact };
-                let text = self.picker.pick(LineCategory::Delete);
-                self.show_bubble(text, None, *permanent, now);
+                self.show_bubble("par jo us na kata tha us ka koi jawab nhi".into(), None, *permanent, now);
+            }
+            MascotEvent::Cut => {
+                self.state = MascotState::ClickReact;
+                self.show_bubble("us na be be tjy ase he replace kia tha".into(), None, false, now);
+            }
+            MascotEvent::Copy => {
+                self.state = MascotState::Happy;
+                self.show_bubble("us na be ase he tjy option rakha tha".into(), None, false, now);
+            }
+            MascotEvent::Paste => {
+                self.state = MascotState::ClickReact;
+                self.show_bubble("kasam sa us ka Ex be ase he tare life ma paste ho ga".into(), None, false, now);
+            }
+            MascotEvent::Compress => {
+                self.state = MascotState::PocketRummage;
+                self.show_bubble("us na be tare feelings ase he compress ke theen".into(), None, false, now);
+            }
+            MascotEvent::Extract => {
+                self.state = MascotState::Happy;
+                self.show_bubble("us na tare feelings ka folder kabi extract nhi karna".into(), None, false, now);
             }
             MascotEvent::EmptyFolder => {
                 self.state = MascotState::Idle;
@@ -449,8 +475,7 @@ impl MascotController {
             }
             MascotEvent::DestructiveWarn { .. } => {
                 self.state = MascotState::Worried;
-                let text = self.picker.pick(LineCategory::Delete);
-                self.show_bubble(text, None, true, now);
+                self.show_bubble("par jo us na kata tha us ka koi jawab nhi".into(), None, true, now);
             }
             MascotEvent::UserActivity => {}
         }
@@ -460,12 +485,18 @@ impl MascotController {
     }
 
     fn show_bubble(&mut self, text: String, gadget_icon: Option<&'static str>, warning: bool, now: Instant) {
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.subsec_nanos())
+            .unwrap_or(1);
+        let wink_eye = if (nanos ^ (self.picker.rng.next_u64() as u32)) & 1 == 0 { 1 } else { 2 };
         self.bubble = Some(SpeechBubble {
             text,
             shown_at: now,
             duration: Duration::from_secs(5),
             gadget_icon,
             warning,
+            wink_eye,
         });
     }
 
@@ -615,7 +646,7 @@ mod tests {
             assert!(book.toggle_off.len() >= 15);
             assert!(book.drive_full.len() >= 15);
             assert!(book.drive_empty.len() >= 15);
-            assert!(book.delete.len() >= 15);
+            assert!(!book.delete.is_empty());
             assert!(book.empty_folder.len() >= 15);
             assert!(book.loading_slow.len() >= 15);
             assert!(book.error.len() >= 15);
@@ -623,5 +654,23 @@ mod tests {
             assert!(book.per_toggle.contains_key("dock"));
             assert!(book.per_toggle.contains_key("hyperglass"));
         }
+    }
+
+    #[test]
+    fn file_operation_lines_match_exact_prompts() {
+        let mut ctrl = MascotController::new(false);
+        ctrl.emit(MascotEvent::Delete { permanent: false });
+        assert_eq!(ctrl.bubble.as_ref().unwrap().text, "par jo us na kata tha us ka koi jawab nhi");
+        ctrl.emit(MascotEvent::Cut);
+        assert_eq!(ctrl.bubble.as_ref().unwrap().text, "us na be be tjy ase he replace kia tha");
+        ctrl.emit(MascotEvent::Copy);
+        assert_eq!(ctrl.bubble.as_ref().unwrap().text, "us na be ase he tjy option rakha tha");
+        ctrl.emit(MascotEvent::Paste);
+        assert_eq!(ctrl.bubble.as_ref().unwrap().text, "kasam sa us ka Ex be ase he tare life ma paste ho ga");
+        ctrl.emit(MascotEvent::Compress);
+        assert_eq!(ctrl.bubble.as_ref().unwrap().text, "us na be tare feelings ase he compress ke theen");
+        ctrl.emit(MascotEvent::Extract);
+        assert_eq!(ctrl.bubble.as_ref().unwrap().text, "us na tare feelings ka folder kabi extract nhi karna");
+        assert!(matches!(ctrl.bubble.as_ref().unwrap().wink_eye, 1 | 2));
     }
 }

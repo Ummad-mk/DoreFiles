@@ -1394,6 +1394,7 @@ pub enum ExtractTo {
 /// Extracts each archive as its own job. Protected ones ask for their password one after the
 /// other (probed off the UI thread); the others start at once.
 pub fn extract_to(cx: &mut App, archives: Vec<std::path::PathBuf>, to: ExtractTo) {
+    crate::mascot::emit(crate::mascot::MascotEvent::Extract);
     let probe = cx.background_spawn({
         let list = archives.clone();
         async move { list.iter().map(|a| crate::archive_view::needs_password_now(a)).collect::<Vec<bool>>() }
@@ -1530,6 +1531,7 @@ fn extract_now(cx: &mut App, archive: std::path::PathBuf, to: ExtractTo) {
 
 /// Creates an archive with options: a password, a 7z dictionary size, parts of a given size.
 pub fn compress_opts(cx: &mut App, sources: Vec<std::path::PathBuf>, dest: std::path::PathBuf, format: rf_archive::Format, level: u32, opts: rf_archive::CompressOptions) {
+    crate::mascot::emit(crate::mascot::MascotEvent::Compress);
     let title = format!("{} {} → {}", t!("Sıkıştırılıyor:"), named(&sources), short(&dest));
     let (reread, noted) = reread_after();
     start_with(cx, title, move |t| {
@@ -1546,6 +1548,7 @@ pub fn compress_opts(cx: &mut App, sources: Vec<std::path::PathBuf>, dest: std::
 
 /// RAR through WinRAR's Rar.exe (`level` 0…9).
 pub fn compress_rar(cx: &mut App, sources: Vec<std::path::PathBuf>, dest: std::path::PathBuf, level: u32, password: Option<String>) {
+    crate::mascot::emit(crate::mascot::MascotEvent::Compress);
     let title = format!("{} {} → {}", t!("Sıkıştırılıyor:"), named(&sources), short(&dest));
     let (reread, noted) = reread_after();
     start_with(cx, title, move |t| {
@@ -1566,6 +1569,7 @@ pub fn compress(cx: &mut App, sources: Vec<std::path::PathBuf>, dest: std::path:
 
 /// `level`: 0 store … 9 smallest.
 pub fn compress_level(cx: &mut App, sources: Vec<std::path::PathBuf>, dest: std::path::PathBuf, format: rf_archive::Format, level: u32) {
+    crate::mascot::emit(crate::mascot::MascotEvent::Compress);
     let title = format!("{} {} → {}", t!("Sıkıştırılıyor:"), named(&sources), short(&dest));
     let (reread, noted) = reread_after();
     start_with(cx, title, move |t| {

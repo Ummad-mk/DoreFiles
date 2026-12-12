@@ -311,6 +311,11 @@ impl FolderView {
         }
         if matches!(self.location(), rf_core::Location::Shell { .. }) {
             // items of a phone: copied out with the shell's engine; a cut deletes them from the device once they were pasted
+            crate::mascot::emit(if kind == rf_win::fileops::Transfer::Move {
+                crate::mascot::MascotEvent::Cut
+            } else {
+                crate::mascot::MascotEvent::Copy
+            });
             crate::shell_view::copy_items(cx, self.selection_shell(), kind == rf_win::fileops::Transfer::Move);
             return;
         }
@@ -318,6 +323,11 @@ impl FolderView {
         if paths.is_empty() {
             return;
         }
+        crate::mascot::emit(if kind == Transfer::Move {
+            crate::mascot::MascotEvent::Cut
+        } else {
+            crate::mascot::MascotEvent::Copy
+        });
         // items of an FTP server: as a phone's, fetched by Windows' engine into a temp folder and those copies put on the clipboard
         // (issue 223: the clipboard got the `ftp://` addresses, which no paste can use)
         if paths.first().is_some_and(|p| rf_win::ftp::is_ftp(p)) {
@@ -530,6 +540,7 @@ impl FolderView {
     }
 
     pub fn paste(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        crate::mascot::emit(crate::mascot::MascotEvent::Paste);
         if let Some(dest) = self.shell_dest() {
             self.paste_into_shell(dest, cx);
             return;
@@ -543,6 +554,7 @@ impl FolderView {
 
     /// Ctrl+Shift+V: paste into the selected folder (falls back to the current one).
     pub fn paste_into_selected(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        crate::mascot::emit(crate::mascot::MascotEvent::Paste);
         if self.shell_read_only(cx) {
             return;
         }
@@ -555,6 +567,7 @@ impl FolderView {
 
     /// Creates shortcuts (.lnk) to the clipboard items in the current folder.
     pub fn paste_shortcuts(&mut self, _window: &mut Window, cx: &mut Context<Self>) {
+        crate::mascot::emit(crate::mascot::MascotEvent::Paste);
         if self.shell_read_only(cx) {
             return;
         }
@@ -746,6 +759,11 @@ impl FolderView {
         if paths.is_empty() {
             return;
         }
+        crate::mascot::emit(if permanent {
+            crate::mascot::MascotEvent::DestructiveWarn { action: "delete".into() }
+        } else {
+            crate::mascot::MascotEvent::Delete { permanent: false }
+        });
         crate::mascot::emit(if permanent {
             crate::mascot::MascotEvent::DestructiveWarn { action: "delete".into() }
         } else {

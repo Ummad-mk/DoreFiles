@@ -451,6 +451,7 @@ pub(crate) fn temp_root() -> PathBuf {
 /// returns where each one landed, in order. Only the selected members are decoded; paths that
 /// exist on disk pass through unchanged.
 pub fn extract_items(paths: &[PathBuf], cancelled: &dyn Fn() -> bool, progress: &mut dyn FnMut(rf_archive::Progress)) -> anyhow::Result<Vec<PathBuf>> {
+    crate::mascot::emit(crate::mascot::MascotEvent::Extract);
     extract_items_max(paths, None, cancelled, progress)
 }
 
