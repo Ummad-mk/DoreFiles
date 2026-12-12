@@ -1,5 +1,5 @@
-// Builds the Mac app icon (an .icns) from the rustyfiles logo, the same SVG the Windows icon
-// is made from (crates/rf-app/assets/rustyfiles.svg). macOS 26 puts icons that are not a
+// Builds the Mac app icon (an .icns) from the doremon-files logo, the same SVG the Windows icon
+// is made from (crates/rf-app/assets/doremon-files.svg). macOS 26 puts icons that are not a
 // rounded square into a grey tile of its own, so the logo is set on a dark rounded square
 // (the brand's #050505 → #1c1c1f) on Apple's icon grid: an 824 px body in a 1024 px canvas.
 //
@@ -36,7 +36,7 @@ func render(_ px: Int) -> Data {
     return rep.representation(using: .png, properties: [:])!
 }
 
-let set = FileManager.default.temporaryDirectory.appendingPathComponent("rustyfiles-\(UUID().uuidString).iconset")
+let set = FileManager.default.temporaryDirectory.appendingPathComponent("doremon-files-\(UUID().uuidString).iconset")
 try FileManager.default.createDirectory(at: set, withIntermediateDirectories: true)
 for base in [16, 32, 128, 256, 512] {
     try render(base).write(to: set.appendingPathComponent("icon_\(base)x\(base).png"))

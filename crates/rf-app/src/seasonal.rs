@@ -48,7 +48,7 @@ pub fn notice_once(cx: &mut App) {
     if !s.seasonal_decor || s.seasonal_notice == stamp {
         return;
     }
-    if !dirs::data_dir().is_some_and(|d| d.join(r"Microsoft\Windows\Start Menu\Programs\rustyfiles.lnk").exists()) {
+    if !dirs::data_dir().is_some_and(|d| d.join(r"Microsoft\Windows\Start Menu\Programs\doremon-files.lnk").exists()) {
         return;
     }
     let (tx, mut rx) = futures::channel::mpsc::unbounded::<String>();

@@ -1,63 +1,63 @@
 //! What the dock's clicks start. Each runs on a thread of its own: starting a program or asking the shell can take a moment and
 //! the dock must not stall while it does.
 //!
-//! Opening rustyfiles things goes through the program itself (`rustyfiles.exe <argument>`): the running rustyfiles takes the
+//! Opening doremon-files things goes through the program itself (`doremon-files.exe <argument>`): the running doremon-files takes the
 //! argument over its single-instance pipe (a new tab, the quick search), and when none runs this starts one, exactly as a shortcut
 //! or the hotkey would.
 
 use rf_win::dock::{ClickAction, DockApp, Launch, Place};
 
-/// The command line that opens the quick search in rustyfiles.
+/// The command line that opens the quick search in doremon-files.
 pub fn quick_search_args() -> Vec<String> {
     vec![crate::quick_search::LAUNCH_ARG.to_string()]
 }
 
-/// The command line that opens a place in rustyfiles: the argument rustyfiles takes on its own command line.
+/// The command line that opens a place in doremon-files: the argument doremon-files takes on its own command line.
 pub fn place_args(place: Place) -> Vec<String> {
     vec![place.open_argument()]
 }
 
-pub(crate) fn run_rustyfiles(args: Vec<String>) {
+pub(crate) fn run_doremon_files(args: Vec<String>) {
     std::thread::spawn(move || {
         let exe = match std::env::current_exe() {
             Ok(e) => e,
             Err(e) => {
-                log::warn!("dock: cannot find rustyfiles.exe: {e}");
+                log::warn!("dock: cannot find doremon-files.exe: {e}");
                 return;
             }
         };
         if let Err(e) = std::process::Command::new(exe).args(&args).spawn() {
-            log::warn!("dock: cannot start rustyfiles {args:?}: {e}");
+            log::warn!("dock: cannot start doremon-files {args:?}: {e}");
         }
     });
 }
 
 pub fn open_quick_search() {
-    run_rustyfiles(quick_search_args());
+    run_doremon_files(quick_search_args());
 }
 
-/// The command line that starts the main rustyfiles without a window (for the file index the dock's search asks it for).
+/// The command line that starts the main doremon-files without a window (for the file index the dock's search asks it for).
 pub fn background_main_args() -> Vec<String> {
     vec![crate::search_pipe::START_ARG.to_string()]
 }
 
-/// The user chose "start rustyfiles in the background" in the search results.
+/// The user chose "start doremon-files in the background" in the search results.
 pub fn start_main_in_background() {
-    run_rustyfiles(background_main_args());
+    run_doremon_files(background_main_args());
 }
 
-/// The command line that opens rustyfiles' settings (the same one the main app's own tray menu leads to).
+/// The command line that opens doremon-files' settings (the same one the main app's own tray menu leads to).
 pub fn settings_args() -> Vec<String> {
     vec!["--settings=general".to_string()]
 }
 
-/// The command line that opens a folder with `path` selected in it: Explorer's own `/select,` form, which rustyfiles takes.
+/// The command line that opens a folder with `path` selected in it: Explorer's own `/select,` form, which doremon-files takes.
 pub fn show_in_folder_args(path: &std::path::Path) -> Vec<String> {
     vec![format!("/select,{}", path.display())]
 }
 
 pub fn open_place(place: Place) {
-    run_rustyfiles(place_args(place));
+    run_doremon_files(place_args(place));
 }
 
 /// The Dock's Recycle Bin menu: Windows empties the bin after its own question (discussion 1439). Off the interface thread.
@@ -105,7 +105,7 @@ fn gate_ms() -> u64 {
 /// same job when the call returns, so it stays shut for as long as the call is held (an elevation prompt waiting for an answer).
 ///
 /// With Settings › Dock › "Open HyperTask" on and the HyperTask add-on installed, HyperTask is started instead (issue 1096), with
-/// rustyfiles' language and theme; a second start brings its window forward, as with Windows' one. If it cannot be started, Windows'
+/// doremon-files' language and theme; a second start brings its window forward, as with Windows' one. If it cannot be started, Windows'
 /// Task Manager is, so the click is never lost.
 pub fn open_task_manager() {
     let go = TASK_MANAGER.lock().map(|mut g| g.begin(gate_ms())).unwrap_or(false);
@@ -137,7 +137,7 @@ pub fn open_task_manager() {
 /// HyperTask's id in `addons.json` (issue 1096).
 const HYPERTASK_ADDON: &str = "hypertask";
 
-/// How HyperTask is started: its program, with the language rustyfiles shows and its light/dark/black choice, so the
+/// How HyperTask is started: its program, with the language doremon-files shows and its light/dark/black choice, so the
 /// add-on's window matches from its first frame. Both are plain codes ("ru-RU", "dark"), never with a space or a quote.
 fn addon_launch(path: std::path::PathBuf, lang: &str, theme: crate::settings::ThemePref) -> Launch {
     Launch::Exe { path, args: format!("--lang {lang} --theme {}", theme.code()) }
@@ -185,7 +185,7 @@ mod tests {
     }
 
     #[test]
-    fn the_start_panels_actions_use_the_command_lines_rustyfiles_understands() {
+    fn the_start_panels_actions_use_the_command_lines_doremon_files_understands() {
         assert_eq!(background_main_args(), vec!["--no-window".to_string()]);
         assert_eq!(settings_args(), vec!["--settings=general".to_string()]);
         assert_eq!(show_in_folder_args(std::path::Path::new(r"C:\Users\x\a b\c.txt")), vec![r"/select,C:\Users\x\a b\c.txt".to_string()]);

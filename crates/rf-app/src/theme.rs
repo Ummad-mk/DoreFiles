@@ -1,4 +1,4 @@
-//! rustyfiles palette: Windows 11 Fluent surfaces + SwiftUI-like softness
+//! doremon-files palette: Windows 11 Fluent surfaces + SwiftUI-like softness
 //! (rounded corners, gentle fills, calm secondary text).
 
 use gpui_kit::*;
@@ -55,7 +55,7 @@ fn hexa(c: u32, a: f32) -> Hsla {
 /// Windows' accent palette as last read (`None`: not read yet). Read again when Windows says it changed ([`follow_system_accent`]).
 static WINDOWS_ACCENT: std::sync::Mutex<Option<Option<rf_win::accent::AccentPalette>>> = std::sync::Mutex::new(None);
 
-/// The accent palette the app wears: the colour the user chose for rustyfiles (Settings > Appearance), else the user's Windows
+/// The accent palette the app wears: the colour the user chose for doremon-files (Settings > Appearance), else the user's Windows
 /// accent palette.
 fn system_accent() -> Option<rf_win::accent::AccentPalette> {
     match rf_win::accent::override_color() {
@@ -201,6 +201,66 @@ impl Palette {
         }
     }
 
+    pub fn doremon_light() -> Self {
+        Self {
+            dark: false,
+            window_bg: hexa(0xEEF4FA, 0.35),
+            titlebar_bg: hexa(0xE4EEF7, 0.0),
+            sidebar_bg: hexa(0xFFFFFF, 0.0),
+            content_bg: hexa(0xFAFBFD, 0.55),
+            address_bg: hexa(0x000000, 0.0),
+            toolbar_bg: hexa(0x000000, 0.0),
+            card_bg: hex(0xFFFFFF),
+            bar_bg: hexa(0xFFFFFF, 0.0),
+            tile_bg: hexa(0xFFFFFF, 0.72),
+            tile_hover: hexa(0xF0F6FC, 0.60),
+            border: hexa(0x151D28, 0.08),
+            divider: hexa(0x151D28, 0.07),
+            text: hex(0x151D28),
+            text_secondary: hex(0x4A586B),
+            text_tertiary: hex(0x66758A),
+            accent: hex(0x0074C2),
+            accent_text: hex(0xFFFFFF),
+            hover: hexa(0x0074C2, 0.05),
+            pressed: hexa(0x0074C2, 0.10),
+            selection: hexa(0x0074C2, 0.12),
+            selection_border: hexa(0x0074C2, 0.55),
+            tab_active: hexa(0xFFFFFF, 0.75),
+            danger: hex(0xC81E2B),
+            liquid: false,
+        }
+    }
+
+    pub fn doremon_dark() -> Self {
+        Self {
+            dark: true,
+            window_bg: hexa(0x121822, 0.40),
+            titlebar_bg: hexa(0x121822, 0.0),
+            sidebar_bg: hexa(0x000000, 0.0),
+            content_bg: hexa(0x161E2B, 0.45),
+            address_bg: hexa(0x000000, 0.0),
+            toolbar_bg: hexa(0x000000, 0.0),
+            card_bg: hex(0x1E2838),
+            bar_bg: hexa(0x1E2838, 0.0),
+            tile_bg: hexa(0xFFFFFF, 0.05),
+            tile_hover: hexa(0xFFFFFF, 0.09),
+            border: hexa(0xFFFFFF, 0.09),
+            divider: hexa(0xFFFFFF, 0.07),
+            text: hex(0xEFF4FA),
+            text_secondary: hex(0xA8B6C8),
+            text_tertiary: hex(0x7E8FA6),
+            accent: hex(0x3DB4FF),
+            accent_text: hex(0x0D1926),
+            hover: hexa(0x3DB4FF, 0.08),
+            pressed: hexa(0x3DB4FF, 0.13),
+            selection: hexa(0x3DB4FF, 0.14),
+            selection_border: hexa(0x3DB4FF, 0.55),
+            tab_active: hexa(0x243145, 0.80),
+            danger: hex(0xFF7A85),
+            liquid: false,
+        }
+    }
+
     /// The shade of every other row with Settings → "Alternating row colors": a faint wash of the text color, so it shows on any
     /// theme, light, dark or the user's own.
     pub fn stripe(&self) -> Hsla {
@@ -213,10 +273,15 @@ impl Palette {
     }
 
     pub fn for_window(window: &Window) -> Self {
-        let mut p = match crate::settings::theme_override() {
+        let theme = crate::settings::theme_override();
+        let mut p = match theme {
             crate::settings::ThemePref::Light => Self::light(),
             crate::settings::ThemePref::Dark => Self::dark(),
             crate::settings::ThemePref::Black => Self::black(),
+            crate::settings::ThemePref::Doremon => match window.appearance() {
+                WindowAppearance::Dark | WindowAppearance::VibrantDark => Self::doremon_dark(),
+                _ => Self::doremon_light(),
+            },
             crate::settings::ThemePref::System => match window.appearance() {
                 WindowAppearance::Dark | WindowAppearance::VibrantDark => Self::dark(),
                 _ => Self::light(),
@@ -232,8 +297,13 @@ impl Palette {
             apply_explorer_light(&mut p, window.is_window_active(), material);
         }
         if crate::settings::solid_backdrop() {
-            // "Solid" material: Windows 11's plain window color instead of Mica
-            p.window_bg = if p.dark { hex(0x202020) } else { hex(0xF3F3F3) };
+            if theme == crate::settings::ThemePref::Doremon {
+                p.window_bg = if p.dark { hex(0x121822) } else { hex(0xEEF4FA) };
+                p.content_bg = if p.dark { hex(0x161E2B) } else { hex(0xFAFBFD) };
+            } else {
+                // "Solid" material: Windows 11's plain window color instead of Mica
+                p.window_bg = if p.dark { hex(0x202020) } else { hex(0xF3F3F3) };
+            }
         }
         // the user's theme folder: its colours over these (issues 93 and 94)
         crate::themes::apply(&mut p);

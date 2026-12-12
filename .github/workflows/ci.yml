@@ -58,14 +58,14 @@ jobs:
         run: cargo build --release --locked --target aarch64-pc-windows-msvc -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate -p rf-launcher
       - uses: actions/upload-artifact@v4
         with:
-          name: rustyfiles-arm64
+          name: doremon-files-arm64
           path: |
-            target/aarch64-pc-windows-msvc/release/rustyfiles.exe
+            target/aarch64-pc-windows-msvc/release/doremon-files.exe
             target/aarch64-pc-windows-msvc/release/directlook.exe
-            target/aarch64-pc-windows-msvc/release/rustyfiles-shellguard.exe
-            target/aarch64-pc-windows-msvc/release/rustyfiles-elevated.exe
-            target/aarch64-pc-windows-msvc/release/rustyfiles-launcher.exe
-            target/aarch64-pc-windows-msvc/release/rustyfiles_dialog.dll
+            target/aarch64-pc-windows-msvc/release/doremon-files-shellguard.exe
+            target/aarch64-pc-windows-msvc/release/doremon-files-elevated.exe
+            target/aarch64-pc-windows-msvc/release/doremon-files-launcher.exe
+            target/aarch64-pc-windows-msvc/release/doremon_files_dialog.dll
             LICENSE
           if-no-files-found: error
 

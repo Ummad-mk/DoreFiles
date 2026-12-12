@@ -19,7 +19,7 @@
 //! REMOVING. `RemoveNotification(id)` and `ClearNotifications()` are documented calls of the same class; whether they take effect for
 //! a program without package identity was not known when this was written (the probe of the research did not call them: they
 //! change the user's list), so they were first shipped OFF. Trying the panel showed that the clearing was missed: they are
-//! ON now ([`removal_enabled`]; `RUSTYFILES_TOASTS_REMOVE=0` turns them off). The panel offers the small x and "clear all" only
+//! ON now ([`removal_enabled`]; `DOREMON_FILES_TOASTS_REMOVE=0` turns them off). The panel offers the small x and "clear all" only
 //! while [`RemoveWatch`] has not caught them doing nothing, and a call that returns an error hides them at once: if Windows does
 //! not obey a program without package identity, the x simply goes away after the first try. In the made-up mode (below) they work
 //! on the made-up list.
@@ -117,7 +117,7 @@ pub fn dot_visible(access: Access, count: usize) -> bool {
 
 // ------------------------------------------------------------------ a made-up list, for trying the panel
 
-/// `RUSTYFILES_TOASTS_FAKE` makes the reader answer with a MADE-UP state instead of asking Windows, so the panel can be tried (and its
+/// `DOREMON_FILES_TOASTS_FAKE` makes the reader answer with a MADE-UP state instead of asking Windows, so the panel can be tried (and its
 /// removing, which changes a list) without touching the user's real notifications: `many` (a list of invented notifications that the
 /// x and "clear all" really remove, in memory), `arriving` (the same list, but it begins with one notification and another arrives at
 /// every poll, so the panel can be watched growing), `empty`, `denied`, `notasked`. Nothing is read from Windows and nothing is
@@ -143,11 +143,11 @@ pub fn parse_fake(v: &str) -> Option<Fake> {
 }
 
 pub fn fake_from_env() -> Option<Fake> {
-    std::env::var("RUSTYFILES_TOASTS_FAKE").ok().and_then(|v| parse_fake(&v))
+    std::env::var("DOREMON_FILES_TOASTS_FAKE").ok().and_then(|v| parse_fake(&v))
 }
 
 /// The variable that turns the x and "clear all" OFF in the real mode (`0`, `false`, `no` or `off`); see the header.
-pub const REMOVE_ENV: &str = "RUSTYFILES_TOASTS_REMOVE";
+pub const REMOVE_ENV: &str = "DOREMON_FILES_TOASTS_REMOVE";
 
 /// Whether removing is offered at all: on the made-up list always (it is in memory), on the other made-up states never (there is
 /// nothing to remove), and on the real list unless the variable says no.
@@ -496,7 +496,7 @@ impl HintTimer {
     /// The read was made; `changed`: it found another count than the read before. True when this read made the reads slow down
     /// for the first time (for one line in the log).
     ///
-    /// WHY (issue 824: with rustyfiles' panel on and notifications in the list, Windows' notification service wrote up to 100 MB/s
+    /// WHY (issue 824: with doremon-files' panel on and notifications in the list, Windows' notification service wrote up to 100 MB/s
     /// on one machine, build 26300, and stopped when the panel was switched off). The read for the dot is made because the folder of
     /// the notification database changed. On that machine the service seems to write to the folder when the list is read, so each
     /// read set off the next one, every 3 s, for ever. On this PC, the same build, a read writes nothing, so it could not be seen

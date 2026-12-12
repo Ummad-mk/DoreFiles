@@ -64,7 +64,7 @@ jobs:
             echo
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-          warn="A comment here told readers to paste a command that downloads and runs a script from an unknown site. It was removed automatically. Please never run commands like that from an issue or a comment; fixes for rustyfiles come only through its releases."
+          warn="A comment here told readers to paste a command that downloads and runs a script from an unknown site. It was removed automatically. Please never run commands like that from an issue or a comment; fixes for doremon-files come only through its releases."
           if [ "${GITHUB_EVENT_NAME}" = "discussion_comment" ]; then
             node=$(jq -r '.comment.node_id' "$ev")
             gh api graphql -f query='mutation($id:ID!){deleteDiscussionComment(input:{id:$id}){clientMutationId}}' -f id="$node"

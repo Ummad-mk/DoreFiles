@@ -1,6 +1,6 @@
 //! The one switch for the jobs that need administrator rights (Settings › Advanced, off by default). On: Windows asks once and the
 //! helper (`rf_elevate`) is set up; the features that need the rights ask the helper from then on, without a prompt. Off: everything
-//! is removed and rustyfiles never asks for the rights. Design and the reasons: notes/design/2026-12-05-yonetici-anahtari.md.
+//! is removed and doremon-files never asks for the rights. Design and the reasons: notes/design/2026-12-05-yonetici-anahtari.md.
 //!
 //! The switch shows what is true (the helper's task is there), not a setting: a task removed from outside reads as off.
 

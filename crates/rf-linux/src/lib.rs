@@ -1,4 +1,4 @@
-//! Linux platform layer for rustyfiles.
+//! Linux platform layer for doremon-files.
 //!
 //! This crate is compiled as an empty stub on non-Linux targets so that
 //! `cargo test --workspace` on Windows and macOS pays zero cost and pulls no
@@ -16,7 +16,7 @@ pub use platform::drives::{Drive, DriveKind, list_drives};
 pub use platform::known::{KnownFolder, known_folders};
 pub use platform::listing::{ListError, list_dir, stat_entry};
 
-/// Milliseconds since process start (used by `RUSTYFILES_TRACE_START`).
+/// Milliseconds since process start (used by `DOREMON_FILES_TRACE_START`).
 pub fn process_age_ms() -> u64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
     START.get_or_init(std::time::Instant::now).elapsed().as_millis() as u64
@@ -81,8 +81,8 @@ mod tests {
     #[test]
     fn default_fm_is_noop_stub() {
         assert!(!default_fm::is_enabled(""));
-        assert!(default_fm::enable("rustyfiles", "").is_err());
-        assert!(default_fm::take_over_folders("rustyfiles", "").is_err());
+        assert!(default_fm::enable("doremon-files", "").is_err());
+        assert!(default_fm::take_over_folders("doremon-files", "").is_err());
         assert!(default_fm::disable("").is_ok());
     }
 }

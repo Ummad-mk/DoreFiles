@@ -129,7 +129,7 @@ fn receiver() -> Option<isize> {
         std::thread::Builder::new()
             .name("rf-everything".into())
             .spawn(move || unsafe {
-                let class = w!("rustyfiles_everything_reply");
+                let class = w!("doremon_files_everything_reply");
                 let wc = WNDCLASSW {
                     lpfnWndProc: Some(receiver_proc),
                     hInstance: GetModuleHandleW(None).map(Into::into).unwrap_or_default(),
@@ -267,7 +267,7 @@ fn parse(b: &[u8]) -> anyhow::Result<Vec<Found>> {
     Ok(out)
 }
 
-/// The sizes Everything knows of `dirs`, in bytes (the sum of the files' sizes, as rustyfiles counts them). A folder Everything
+/// The sizes Everything knows of `dirs`, in bytes (the sum of the files' sizes, as doremon-files counts them). A folder Everything
 /// does not index or has no size for is left out. Blocks for a few milliseconds per parent folder: call off the UI thread.
 pub fn folder_sizes(dirs: &[PathBuf]) -> HashMap<PathBuf, u64> {
     let t0 = std::time::Instant::now();

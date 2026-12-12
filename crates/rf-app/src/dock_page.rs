@@ -93,7 +93,7 @@ impl Needs {
     }
 }
 
-/// "rustyfiles as the Windows shell" was turned on: the Dock is the shell from the next sign-in, so its switch goes on too (issue 1085:
+/// "doremon-files as the Windows shell" was turned on: the Dock is the shell from the next sign-in, so its switch goes on too (issue 1085:
 /// the shell's host ran with the switch off, its parts off). The shell's own dock holds it on whatever the file says
 /// (`dock::parts::hold_on_as_shell`); this keeps the page saying the same.
 pub fn switch_on_for_shell(cx: &mut App) {
@@ -528,8 +528,8 @@ pub(crate) fn entries() -> Vec<Entry> {
             Left,
             dock,
             L::Search,
-            t!("rustyfiles Başlat menüsünü kullan"),
-            Some(t!("Dock'taki logo ve arama alanı Windows'un Başlat menüsü yerine rustyfiles'ın kendi panelini açar. Kapalıyken Windows'un Başlat menüsü ve hızlı arama açılır.")),
+            t!("doremon-files Başlat menüsünü kullan"),
+            Some(t!("Dock'taki logo ve arama alanı Windows'un Başlat menüsü yerine doremon-files'ın kendi panelini açar. Kapalıyken Windows'un Başlat menüsü ve hızlı arama açılır.")),
             Control::Switch(|s| s.dock_own_start, |s, v| s.dock_own_start = v),
         ),
         e(
@@ -601,7 +601,7 @@ pub(crate) fn entries() -> Vec<Entry> {
             dock,
             L::Pin,
             t!("Simge sağ tık menüsü"),
-            Some(t!("Dock'taki bir uygulamanın simgesine sağ tıklayınca rustyfiles'ın kendi menüsü açılır: uygulamanın adı, Dock'a sabitle / Dock'tan kaldır ve pencereleri kapat. Dock'un sabitleme listesi kendisinindir; Windows'un görev çubuğu sabitlerine yazılmaz.")),
+            Some(t!("Dock'taki bir uygulamanın simgesine sağ tıklayınca doremon-files'ın kendi menüsü açılır: uygulamanın adı, Dock'a sabitle / Dock'tan kaldır ve pencereleri kapat. Dock'un sabitleme listesi kendisinindir; Windows'un görev çubuğu sabitlerine yazılmaz.")),
             Control::Switch(|s| s.dock_app_menu, |s, v| s.dock_app_menu = v),
         ),
         e(
@@ -693,8 +693,8 @@ pub(crate) fn entries() -> Vec<Entry> {
             Right,
             dock,
             L::Volume2,
-            t!("rustyfiles denetim merkezini kullan"),
-            Some(t!("Dock'taki ağ ve ses simgeleri Windows'un hızlı ayarları yerine rustyfiles'ın panelini açar: ses, ağ, Bluetooth, şimdi çalan, parlaklık. Kapalıyken Windows'un hızlı ayarları açılır.")),
+            t!("doremon-files denetim merkezini kullan"),
+            Some(t!("Dock'taki ağ ve ses simgeleri Windows'un hızlı ayarları yerine doremon-files'ın panelini açar: ses, ağ, Bluetooth, şimdi çalan, parlaklık. Kapalıyken Windows'un hızlı ayarları açılır.")),
             Control::Switch(|s| s.dock_own_control_centre, |s, v| s.dock_own_control_centre = v),
         ),
         e(
@@ -713,8 +713,8 @@ pub(crate) fn entries() -> Vec<Entry> {
             Right,
             dock,
             L::Calendar,
-            t!("rustyfiles takvimini kullan"),
-            Some(t!("Dock'taki saate tıklayınca Windows'un takvimi yerine rustyfiles'ın paneli açılır: ay, hafta numarasız gün tablosu, saniyeli saat. Kapalıyken Windows'un bildirim merkezi ve takvimi açılır.")),
+            t!("doremon-files takvimini kullan"),
+            Some(t!("Dock'taki saate tıklayınca Windows'un takvimi yerine doremon-files'ın paneli açılır: ay, hafta numarasız gün tablosu, saniyeli saat. Kapalıyken Windows'un bildirim merkezi ve takvimi açılır.")),
             Control::Switch(|s| s.dock_own_calendar, |s, v| s.dock_own_calendar = v),
         ),
         e(
@@ -733,8 +733,8 @@ pub(crate) fn entries() -> Vec<Entry> {
             Right,
             dock,
             L::Bell,
-            t!("rustyfiles bildirim panelini kullan"),
-            Some(t!("Dock'taki zile tıklayınca Windows'un bildirim merkezi yerine rustyfiles'ın paneli açılır: diğer uygulamaların bildirimleri uygulamaya göre gruplanır, zilde bildirim varken vurgu renginde bir rozet ve bildirim sayısı görünür. Kapalıyken Windows'un bildirim merkezi açılır.")),
+            t!("doremon-files bildirim panelini kullan"),
+            Some(t!("Dock'taki zile tıklayınca Windows'un bildirim merkezi yerine doremon-files'ın paneli açılır: diğer uygulamaların bildirimleri uygulamaya göre gruplanır, zilde bildirim varken vurgu renginde bir rozet ve bildirim sayısı görünür. Kapalıyken Windows'un bildirim merkezi açılır.")),
             Control::Switch(|s| s.dock_own_notifications, |s, v| s.dock_own_notifications = v),
         ),
         e(

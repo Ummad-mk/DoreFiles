@@ -1,4 +1,4 @@
-//! rf-core: platform-independent model for rustyfiles (entries, sorting, filtering, navigation).
+//! rf-core: platform-independent model for doremon-files (entries, sorting, filtering, navigation).
 
 pub mod ical;
 pub mod addrcmd;

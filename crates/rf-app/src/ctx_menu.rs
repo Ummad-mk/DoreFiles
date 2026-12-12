@@ -1164,7 +1164,7 @@ impl FolderView {
                         |w, cx| w.dispatch_action(Box::new(crate::actions::GoSettings), cx),
                     )
                     .hint(crate::keymap_editor::menu_keys("Ctrl+,", cx))),
-                    // (closing the window leaves rustyfiles running with background mode or the Dock: issue 410)
+                    // (closing the window leaves doremon-files running with background mode or the Dock: issue 410)
                     (MORE_EXIT, Item::action(t!("Çıkış"), icon(L::LogOut), |_, cx| cx.defer(crate::background::quit_all))),
                 ];
                 crate::fluent_menu::without_stray_separators(keyed.into_iter().filter(|(k, _)| k.is_empty() || !left_out(k)).map(|(_, it)| it).collect())
@@ -1382,7 +1382,7 @@ fn convert_targets(items: &[PathBuf]) -> Vec<rf_convert::PictureFormat> {
 }
 
 /// The archive formats a selection of archives can be turned into: zip, 7z and tar.zst, less the one every item already is. Empty
-/// when an item is no archive rustyfiles reads (told by the name, as for pictures).
+/// when an item is no archive doremon-files reads (told by the name, as for pictures).
 fn archive_convert_targets(items: &[PathBuf]) -> Vec<rf_archive::Format> {
     use rf_archive::Format;
     if items.is_empty() || !items.iter().all(|p| crate::archive_view::is_browsable(p)) {
@@ -2264,7 +2264,7 @@ pub(crate) enum CommandOrigin {
 }
 
 thread_local! {
-    /// The programs' commands seen in menus since rustyfiles started, by plain name: their name as shown and the menu they came from.
+    /// The programs' commands seen in menus since doremon-files started, by plain name: their name as shown and the menu they came from.
     static SEEN: std::cell::RefCell<std::collections::BTreeMap<String, (String, CommandOrigin)>> =
         const { std::cell::RefCell::new(std::collections::BTreeMap::new()) };
 }
@@ -2322,7 +2322,7 @@ pub(crate) fn command_key(title: &str, names: &[String]) -> (String, String) {
     (plain_title(&shown), shown)
 }
 
-/// The programs' commands seen in menus since rustyfiles started (Settings › Menu lists them to be hidden): (plain name, name as
+/// The programs' commands seen in menus since doremon-files started (Settings › Menu lists them to be hidden): (plain name, name as
 /// shown, its menu), in plain name order.
 pub(crate) fn seen_commands() -> Vec<(String, String, CommandOrigin)> {
     SEEN.with(|s| s.borrow().iter().map(|(k, (shown, o))| (k.clone(), shown.clone(), *o)).collect())

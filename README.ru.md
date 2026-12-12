@@ -13,7 +13,7 @@
 
 <p align="center"><sub>Это перевод; основным считается английский <a href="README.md">README</a>.</sub></p>
 
-<img alt="rustyfiles: файловый менеджер для Windows и macOS, который никогда не зависает. Написан на Rust. Нарисован как окно rustyfiles с папкой из 100,000 файлов, открыт за 105 мс" src="docs/readme/cover.png" width="100%">
+<img alt="doremon-files: файловый менеджер для Windows и macOS, который никогда не зависает. Написан на Rust. Нарисован как окно doremon-files с папкой из 100,000 файлов, открыт за 105 мс" src="docs/readme/cover.png" width="100%">
 
 <p align="center">
   <b>Файловый менеджер, который никогда не ждёт диска.</b><br>
@@ -31,24 +31,24 @@
 </table>
 
 <p align="center">
-  <a href="https://github.com/gelenmedya/rustyfiles/releases/latest"><img alt="Последняя версия" src="https://img.shields.io/github/v/release/gelenmedya/rustyfiles?label=download&labelColor=232326&color=ff6a1a"></a>
-  <a href="https://github.com/gelenmedya/rustyfiles/releases"><img alt="Загрузки" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgelenmedya%2Frustyfiles%2Fbadges%2Fdownloads.json"></a>
+  <a href="https://github.com/gelenmedya/doremon-files/releases/latest"><img alt="Последняя версия" src="https://img.shields.io/github/v/release/gelenmedya/doremon-files?label=download&labelColor=232326&color=ff6a1a"></a>
+  <a href="https://github.com/gelenmedya/doremon-files/releases"><img alt="Загрузки" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgelenmedya%2Fdoremon-files%2Fbadges%2Fdownloads.json"></a>
   <img alt="Windows 11, x64 и ARM64" src="https://img.shields.io/badge/Windows_11-x64_%7C_ARM64-3d3d44?labelColor=232326">
   <img alt="macOS 26 на Apple silicon и Intel, бета" src="https://img.shields.io/badge/macOS_26-Apple_silicon_and_Intel_(beta)-3d3d44?labelColor=232326">
-  <a href="https://github.com/gelenmedya/rustyfiles/releases/latest"><img alt="Каждый релиз проверяется в VirusTotal: отчёты приведены в конце его заметок" src="https://img.shields.io/badge/VirusTotal-every_release_scanned-3d3d44?labelColor=232326"></a>
+  <a href="https://github.com/gelenmedya/doremon-files/releases/latest"><img alt="Каждый релиз проверяется в VirusTotal: отчёты приведены в конце его заметок" src="https://img.shields.io/badge/VirusTotal-every_release_scanned-3d3d44?labelColor=232326"></a>
   <a href="LICENSE"><img alt="Лицензия MIT" src="https://img.shields.io/badge/license-MIT-3d3d44?labelColor=232326"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/gelenmedya/rustyfiles/releases/latest/download/rustyfiles-win-Setup.exe"><img alt="Скачать для Windows" src="https://img.shields.io/badge/Download_for_Windows-FF6A1A?style=for-the-badge&logo=windows11&logoColor=white"></a>
-  <a href="https://github.com/gelenmedya/rustyfiles/releases/latest/download/rustyfiles-mac.dmg"><img alt="Скачать для macOS (бета)" src="https://img.shields.io/badge/Download_for_macOS_(beta)-232326?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://github.com/gelenmedya/doremon-files/releases/latest/download/doremon-files-win-Setup.exe"><img alt="Скачать для Windows" src="https://img.shields.io/badge/Download_for_Windows-FF6A1A?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://github.com/gelenmedya/doremon-files/releases/latest/download/doremon-files-mac.dmg"><img alt="Скачать для macOS (бета)" src="https://img.shields.io/badge/Download_for_macOS_(beta)-232326?style=for-the-badge&logo=apple&logoColor=white"></a>
   <br>
-  <a href="https://rustyfiles.com"><img alt="Сайт" src="https://img.shields.io/badge/rustyfiles.com-232326?style=flat-square&logo=googlechrome&logoColor=white"></a>
+  <a href="https://doremon-files.com"><img alt="Сайт" src="https://img.shields.io/badge/doremon-files.com-232326?style=flat-square&logo=googlechrome&logoColor=white"></a>
   <a href="https://discord.gg/K2banZ36zJ"><img alt="Присоединиться к Discord" src="https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white"></a>
   <a href="https://github.com/sponsors/gelenmedya"><img alt="Спонсировать на GitHub" src="https://img.shields.io/badge/Sponsor-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white"></a>
   <a href="https://www.buymeacoffee.com/ozerguzel"><img alt="Угостите меня кофе" src="https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black"></a>
   <br>
-  <sub>Его делает один человек. Если rustyfiles станет вашим ежедневным файловым менеджером, пожалуйста, поддержите его.</sub>
+  <sub>Его делает один человек. Если doremon-files станет вашим ежедневным файловым менеджером, пожалуйста, поддержите его.</sub>
 </p>
 
 > [!WARNING]
@@ -56,15 +56,15 @@
 > ложное срабатывание.** Это оценка на основе машинного обучения, и относится она к небольшому загрузчику, который установщик (Velopack)
 > кладёт рядом с приложением. Мы над этим работаем: в следующей версии этот загрузчик заменён нашим собственным, собранным из этого
 > репозитория, а для подписи каждого выпуска мы ждём сертификат подписи кода от SignPath Foundation. Файлы отправлены в Microsoft.
-> Подробности и новости в [#1200](https://github.com/gelenmedya/rustyfiles/issues/1200).
+> Подробности и новости в [#1200](https://github.com/gelenmedya/doremon-files/issues/1200).
 
 > [!IMPORTANT]
-> **Скачивайте rustyfiles только из [Releases](https://github.com/gelenmedya/rustyfiles/releases) этого репозитория, с [rustyfiles.com](https://rustyfiles.com) (он ведёт сюда), из его [Scoop-корзины](https://github.com/gelenmedya/scoop-rustyfiles) или с [зеркала на SourceForge](https://sourceforge.net/projects/rustyfiles/).**
-> Установленные копии обновляются сами из Releases. Сайты вроде rustyfiles.org и копии этого репозитория на других аккаунтах не мои, а загрузка, которую предлагал rustyfiles.org, не была нашим файлом. Никто из rustyfiles не попросит вас вставить команду в PowerShell или в окно «Выполнить», чтобы установить или починить программу: комментарий или сообщение, которое этого требует, — вредоносное ПО. GitHub показывает SHA-256 каждого файла релиза рядом с ним, а заметки каждого релиза заканчиваются отчётами VirusTotal.
+> **Скачивайте doremon-files только из [Releases](https://github.com/gelenmedya/doremon-files/releases) этого репозитория, с [doremon-files.com](https://doremon-files.com) (он ведёт сюда), из его [Scoop-корзины](https://github.com/gelenmedya/scoop-doremon-files) или с [зеркала на SourceForge](https://sourceforge.net/projects/doremon-files/).**
+> Установленные копии обновляются сами из Releases. Сайты вроде doremon-files.org и копии этого репозитория на других аккаунтах не мои, а загрузка, которую предлагал doremon-files.org, не была нашим файлом. Никто из doremon-files не попросит вас вставить команду в PowerShell или в окно «Выполнить», чтобы установить или починить программу: комментарий или сообщение, которое этого требует, — вредоносное ПО. GitHub показывает SHA-256 каждого файла релиза рядом с ним, а заметки каждого релиза заканчиваются отчётами VirusTotal.
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/346358?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-346358"><img alt="rustyfiles on Trendshift: repository of the day" src="https://trendshift.io/api/badge/trendshift/repositories/346358/daily" width="250" height="55"></a>
-  <a href="https://trendshift.io/repositories/346358?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-346358"><img alt="rustyfiles on Trendshift: Rust repository of the day" src="https://trendshift.io/api/badge/trendshift/repositories/346358/daily?language=Rust" width="250" height="55"></a>
+  <a href="https://trendshift.io/repositories/346358?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-346358"><img alt="doremon-files on Trendshift: repository of the day" src="https://trendshift.io/api/badge/trendshift/repositories/346358/daily" width="250" height="55"></a>
+  <a href="https://trendshift.io/repositories/346358?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-346358"><img alt="doremon-files on Trendshift: Rust repository of the day" src="https://trendshift.io/api/badge/trendshift/repositories/346358/daily?language=Rust" width="250" height="55"></a>
 </p>
 
 <table>
@@ -89,26 +89,26 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/projects-dark.png">
-  <img alt="rustyfiles с папкой Projects в режиме таблицы: вкладки, строка пути и закреплённые папки на боковой панели; окно из стекла поверх обоев рабочего стола" src="docs/readme/projects-light.png" width="100%">
+  <img alt="doremon-files с папкой Projects в режиме таблицы: вкладки, строка пути и закреплённые папки на боковой панели; окно из стекла поверх обоев рабочего стола" src="docs/readme/projects-light.png" width="100%">
 </picture>
 
 <sub>Windows, с экспериментальным фоном HyperGlass (Параметры › Оформление). По умолчанию используется Mica, как в Explorer.</sub>
 
 ## Насколько быстро
 
-<img alt="Открытие папок: rustyfiles в сравнении с File Explorer, Files, Arke и Sigma" src="docs/readme/compare-speed.png" width="100%">
+<img alt="Открытие папок: doremon-files в сравнении с File Explorer, Files, Arke и Sigma" src="docs/readme/compare-speed.png" width="100%">
 
-Папка из 100,000 файлов открывается за 101 мс, пока rustyfiles работает в фоне (Параметры › Дополнительно), и за 237 мс
-при холодном запуске приложения; File Explorer тратит на это 1.15 с. rustyfiles оказался самым быстрым из всех файловых менеджеров, что мы измеряли, включая Arke, — на каждой папке, и при холодном запуске, и в фоне. Цифры получены с помощью теста скорости, встроенного в приложение: Параметры › Тест скорости, так что вы можете проверить их на своём ПК.
+Папка из 100,000 файлов открывается за 101 мс, пока doremon-files работает в фоне (Параметры › Дополнительно), и за 237 мс
+при холодном запуске приложения; File Explorer тратит на это 1.15 с. doremon-files оказался самым быстрым из всех файловых менеджеров, что мы измеряли, включая Arke, — на каждой папке, и при холодном запуске, и в фоне. Цифры получены с помощью теста скорости, встроенного в приложение: Параметры › Тест скорости, так что вы можете проверить их на своём ПК.
 
 <details>
 <summary><b>Все измерения и способ их проведения</b></summary>
 
 #### Открытие папки
 
-Время от запуска приложения до момента, когда список папки перестаёт меняться, в новом окне. Медиана трёх запусков после прогрева; папка и программы у каждого приложения уже находятся в файловом кэше Windows. «В фоне»: процесс приложения уже работал, как его по умолчанию держат rustyfiles, Arke и Files (rustyfiles: Параметры › Дополнительно › Продолжать работу в фоне при закрытии окна). «С нуля»: ни одного процесса приложения не было запущено.
+Время от запуска приложения до момента, когда список папки перестаёт меняться, в новом окне. Медиана трёх запусков после прогрева; папка и программы у каждого приложения уже находятся в файловом кэше Windows. «В фоне»: процесс приложения уже работал, как его по умолчанию держат doremon-files, Arke и Files (doremon-files: Параметры › Дополнительно › Продолжать работу в фоне при закрытии окна). «С нуля»: ни одного процесса приложения не было запущено.
 
-| Папка | rustyfiles, в фоне | rustyfiles, с нуля | File Explorer | [Files](https://files.community) (в фоне) | [Arke](https://github.com/Koimsurai/Arke), в фоне | Arke, с нуля | [Explorer++](https://explorerplusplus.com) | [Double Commander](https://doublecmd.sourceforge.io) |
+| Папка | doremon-files, в фоне | doremon-files, с нуля | File Explorer | [Files](https://files.community) (в фоне) | [Arke](https://github.com/Koimsurai/Arke), в фоне | Arke, с нуля | [Explorer++](https://explorerplusplus.com) | [Double Commander](https://doublecmd.sourceforge.io) |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | Пустая папка | **52 мс** | 180 мс | 972 мс | 700 мс | 74 мс | 291 мс | 494 мс | 544 мс |
 | 1,000 файлов | **52 мс** | 195 мс | 1,147 мс | 1,489 мс | 78 мс | 300 мс | 824 мс | 590 мс |
@@ -117,7 +117,7 @@
 | 2,000 изображений | **49 мс** | 191 мс | 1,152 мс | 1,401 мс | 51 мс | 302 мс | 839 мс | 548 мс |
 | Память после вывода списка из 100,000 файлов | 52 МБ | 63 МБ | 87 МБ | 278 МБ | 73 МБ | 66 МБ | 226 МБ | 140 МБ |
 
-[Sigma File Manager](https://github.com/aleksey-hoffman/sigma-file-manager) запускается за 346 мс; ему нельзя указать, какую папку открыть, поэтому отдельной строки у него нет. Измерено на одном компьютере (Ryzen 7 9800X3D, 32 ГБ, NVMe SSD, Windows 11): rustyfiles 1.1.5, Files 4.3 и Arke 0.12 — 2026-12-08; File Explorer (кроме пустой папки), Explorer++ и Double Commander — 2026-12-02. Память — это приватный рабочий набор собственного процесса окна (цифра из Диспетчера задач); у приложений с несколькими процессами учитывается только он.
+[Sigma File Manager](https://github.com/aleksey-hoffman/sigma-file-manager) запускается за 346 мс; ему нельзя указать, какую папку открыть, поэтому отдельной строки у него нет. Измерено на одном компьютере (Ryzen 7 9800X3D, 32 ГБ, NVMe SSD, Windows 11): doremon-files 1.1.5, Files 4.3 и Arke 0.12 — 2026-12-08; File Explorer (кроме пустой папки), Explorer++ и Double Commander — 2026-12-02. Память — это приватный рабочий набор собственного процесса окна (цифра из Диспетчера задач); у приложений с несколькими процессами учитывается только он.
 
 #### Папка из 100,000 файлов, которая постоянно меняется
 
@@ -139,7 +139,7 @@
 | Стоимость кадра в потоке интерфейса | 2.1 мс | 4.6 мс | 7.9 мс | 16.8 мс |
 | Время между кадрами | 3.3 мс | 5.3 мс | 9.9 мс | 17.3 мс |
 
-2,182 кадра за 7.7 с; один разрыв длиннее кадра при 60 Гц. Проверьте сами с помощью `RUSTYFILES_TRACE_LIVE=1`
+2,182 кадра за 7.7 с; один разрыв длиннее кадра при 60 Гц. Проверьте сами с помощью `DOREMON_FILES_TRACE_LIVE=1`
 и `RUST_LOG=warn,rf_app=info`, а кадры записывайте через `GPUI_FRAME_LOG=frames.tsv`.
 
 #### Новая вкладка в открытом окне
@@ -154,23 +154,23 @@
 
 #### Поиск по имени файла
 
-rustyfiles ведёт индекс имён локальных дисков и отвечает на поиск из него. Поиск по всем подпапкам пользовательской папки
+doremon-files ведёт индекс имён локальных дисков и отвечает на поиск из него. Поиск по всем подпапкам пользовательской папки
 с 3.6 миллиона файлов и папок по запросу «rapor», время до того, как результаты на экране перестали меняться:
 
 | | Время |
 |---|--:|
-| rustyfiles 0.4 | **0.38 с** |
+| doremon-files 0.4 | **0.38 с** |
 | File Explorer | 1.8 с (самый быстрый из 4 запусков; остальные заняли 11–32 с) |
 
 Индекс хранит каждое различное имя один раз: диск с 4.8 миллиона записей, но 490 тысячами различных имён, занимает 61 МБ.
-Наблюдатель за папками поддерживает его в актуальном состоянии, пока работает rustyfiles; между запусками журнал изменений NTFS
+Наблюдатель за папками поддерживает его в актуальном состоянии, пока работает doremon-files; между запусками журнал изменений NTFS
 (читается без прав администратора) показывает, какие папки изменились, поэтому при старте заново перечисляются только они:
 0.2 с для C: здесь, там, где обход занимает 30 с. Данные приложений, кэши, `node_modules` и `.git` исключаются;
 поиск, начатый внутри них, обходит диск:
 
 | `*.dll` в `C:\Windows` (342,492 элемента, 116,851 папка, кэш прогрет) | Время |
 |---|--:|
-| rustyfiles | **7.8 с** |
+| doremon-files | **7.8 с** |
 | `dir /s /b` | 53 с |
 | PowerShell `Get-ChildItem -Recurse` | 105 с |
 
@@ -200,27 +200,27 @@ rustyfiles ведёт индекс имён локальных дисков и �
 
 #### Копирование
 
-<img alt="Копирование: rustyfiles в сравнении с File Explorer, robocopy, FastCopy и TeraCopy" src="docs/readme/copy-speed.png" width="100%">
+<img alt="Копирование: doremon-files в сравнении с File Explorer, robocopy, FastCopy и TeraCopy" src="docs/readme/copy-speed.png" width="100%">
 
 С одного NVMe SSD на другой (C: на E:), каждая программа — до момента, когда она сообщает о завершении, медиана трёх запусков:
 
-|  | rustyfiles | File Explorer / Files (движок Windows) | robocopy /MT:16 | FastCopy 5.12 | TeraCopy |
+|  | doremon-files | File Explorer / Files (движок Windows) | robocopy /MT:16 | FastCopy 5.12 | TeraCopy |
 |---|--:|--:|--:|--:|--:|
 | 10,000 мелких файлов (40 МБ) | **1.0 с** | 17.0 с | **1.0 с** | 5.1 с | 5.3 с |
 | 150 фотографий и роликов (3.3 ГБ) | **0.70 с** | 1.32 с | 0.82 с | 0.98 с | 3.02 с |
 | Один файл 4.3 ГБ | 1.53 с | 1.92 с | 1.66 с | **1.35 с** | 3.41 с |
 | 10,000 мелких файлов на SSD без DRAM (exFAT) | 3.9 с | 44.9 с | **2.0 с** | 32.5 с | 17.4 с |
 
-На жёстком диске с вращающимися пластинами (в том числе в USB-боксе) rustyfiles копирует по одному файлу за раз, как и File Explorer.
+На жёстком диске с вращающимися пластинами (в том числе в USB-боксе) doremon-files копирует по одному файлу за раз, как и File Explorer.
 
 #### Удаление и распаковка
 
-|  | rustyfiles | Движок Windows (File Explorer) |
+|  | doremon-files | Движок Windows (File Explorer) |
 |---|--:|--:|
 | 20,000 файлов (2.48 ГБ) в Корзину | **0.02 с** | 2.3 с |
 | Распаковка ZIP из 10,000 файлов | **3.2 с** | 26.2 с |
 
-Гонка с Корзиной взята из [собственного теста Arke](https://github.com/Koimsurai/Arke/blob/main/docs/benchmarks.md): 20 папок по 1,000 файлов, время от нажатия Delete до исчезновения папки. Arke 0.12 потратил 22 мс на те же файлы (медиана трёх запусков; rustyfiles — 19 мс).
+Гонка с Корзиной взята из [собственного теста Arke](https://github.com/Koimsurai/Arke/blob/main/docs/benchmarks.md): 20 папок по 1,000 файлов, время от нажатия Delete до исчезновения папки. Arke 0.12 потратил 22 мс на те же файлы (медиана трёх запусков; doremon-files — 19 мс).
 
 Движок копирования сам обрабатывает конфликты имён (заменить, пропустить или оставить оба), умеет приостанавливать и возобновлять, может проверять каждую копию побайтно и ограничивать скорость. Скрипт теста копирования: `crates/rf-win/examples/copybench.rs`.
 
@@ -251,7 +251,7 @@ rustyfiles ведёт индекс имён локальных дисков и �
 поиск, цветные метки, Полка, библиотеки, сетевые ресурсы и FTP. Столбец состояния Git. Размеры папок по запросу: нажмите
 «Вычислить размер»; они запоминаются между перезапусками и могут показывать размер на диске. «Показать использование диска»
 для папки или диска выводит, что занимает место, от самого большого к меньшему, рядом с treemap, по которому можно кликать.
-Виртуальные папки, такие как Libraries и Gallery, открываются в rustyfiles, а устройства, которые Windows показывает в разделе
+Виртуальные папки, такие как Libraries и Gallery, открываются в doremon-files, а устройства, которые Windows показывает в разделе
 «Этот компьютер» (телефоны по USB или через Phone Link), появляются в разделе «Устройства» на «Главной». Облачные папки,
 которые знает Windows (OneDrive, Proton Drive, Dropbox, MEGA и другие), есть на боковой панели.
 
@@ -267,8 +267,8 @@ rustyfiles ведёт индекс имён локальных дисков и �
 на 1.3 ГБ в десять раз быстрее UnRAR.
 
 **Windows.** По желанию — файловый менеджер по умолчанию: папки, <kbd>Win</kbd>+<kbd>E</kbd>, «Этот компьютер» и Корзина
-открываются в rustyfiles. По желанию диалоги «Открыть», «Сохранить» и «Выбор папки» других приложений тоже открываются
-в rustyfiles (Параметры › Дополнительно), а кнопка закрепления там сохраняет стартовую папку для каждого приложения.
+открываются в doremon-files. По желанию диалоги «Открыть», «Сохранить» и «Выбор папки» других приложений тоже открываются
+в doremon-files (Параметры › Дополнительно), а кнопка закрепления там сохраняет стартовую папку для каждого приложения.
 Изображения и видео, открытые в «Фотографиях» или другом приложении из Store, приходят со своей папкой, поэтому работают
 «Назад» и «Вперёд». Пути Explorer `/select,` и `shell:` работают. Mica, тёмная тема и системный акцентный цвет.
 Когда игра или рендер загружают GPU, отрисовка переходит на CPU и обратно без мерцания.
@@ -294,7 +294,7 @@ rustyfiles ведёт индекс имён локальных дисков и �
 
 </details>
 
-<img alt="rustyfiles с папкой обоев Windows в виде сетки, одна из них выбрана и показана в панели предпросмотра справа, на фоне HyperGlass" src="docs/readme/grid.png" width="100%">
+<img alt="doremon-files с папкой обоев Windows в виде сетки, одна из них выбрана и показана в панели предпросмотра справа, на фоне HyperGlass" src="docs/readme/grid.png" width="100%">
 
 ## DirectLook
 
@@ -305,7 +305,7 @@ rustyfiles ведёт индекс имён локальных дисков и �
 
 ## Ferry
 
-Отправляйте файлы и папки на rustyfiles на других ваших компьютерах в той же сети, как AirDrop:
+Отправляйте файлы и папки на doremon-files на других ваших компьютерах в той же сети, как AirDrop:
 щёлкните правой кнопкой › **Отправить через Ferry**. Выключено, пока вы не включите его в Параметры › Ferry.
 
 <img alt="Параметры › Ferry с двумя устройствами поблизости: сопряжённым ПК с Windows с измеренной скоростью и MacBook с оценочной; уведомление Windows спрашивает, принимать ли файлы с MacBook, а строка состояния показывает передачу на 61 процент" src="docs/readme/ferry.png" width="100%">
@@ -331,7 +331,7 @@ rustyfiles ведёт индекс имён локальных дисков и �
 
 ## HyperDownload
 
-Собственный менеджер загрузок rustyfiles, дополнение: Параметры › Дополнения › HyperDownload › **Установить**. Один
+Собственный менеджер загрузок doremon-files, дополнение: Параметры › Дополнения › HyperDownload › **Установить**. Один
 файл по многим соединениям одновременно, приостановка и возобновление с места остановки, торренты и magnet-ссылки,
 страница «Загрузки» и видео, которые воспроизводятся в DirectLook ещё до окончания загрузки. Это отдельная программа
 ([исходный код](https://github.com/gelenmedya/hyperdownload), MIT), которая загружается только когда вы нажимаете
@@ -342,7 +342,7 @@ rustyfiles ведёт индекс имён локальных дисков и �
 Выключено по умолчанию и пока на ранней стадии: собрано и испытано на одном ПК с двумя мониторами. Ожидайте шероховатостей
 и, пожалуйста, сообщайте о том, что найдёте. Explorer продолжает работать в фоне; ничего из Windows не удаляется и не заменяется на диске.
 
-<img alt="Рабочий стол с Dock rustyfiles внизу (три острова: Пуск и поиск, закреплённые и запущенные приложения, трей и часы), панель «Пуск» Dock открыта слева с закреплёнными приложениями и недавними файлами, HyperSearch посередине с приложениями, найденными по запросу adobe, и центр управления справа с Wi-Fi, Bluetooth, Ethernet, играющей песней, громкостью и яркостью" src="docs/readme/shell.png" width="100%">
+<img alt="Рабочий стол с Dock doremon-files внизу (три острова: Пуск и поиск, закреплённые и запущенные приложения, трей и часы), панель «Пуск» Dock открыта слева с закреплёнными приложениями и недавними файлами, HyperSearch посередине с приложениями, найденными по запросу adobe, и центр управления справа с Wi-Fi, Bluetooth, Ethernet, играющей песней, громкостью и яркостью" src="docs/readme/shell.png" width="100%">
 
 <sub>«Пуск», HyperSearch и центр управления, собранные из трёх скриншотов одного рабочего стола (они не открываются все одновременно).</sub>
 
@@ -354,7 +354,7 @@ rustyfiles ведёт индекс имён локальных дисков и �
   Windows: собственная панель «Пуск» и поиск, запущенные и закреплённые приложения с превью окон, значки трея, центр управления
   и панель уведомлений. Пока он включён, нажатие клавиши Windows открывает «Пуск» Dock, а <kbd>Alt</kbd>+<kbd>Tab</kbd>
   открывает его переключатель. Выключите Dock, и вернутся штатные элементы Windows.
-- **Рабочий стол**, нарисованный rustyfiles, идёт вместе с Dock: ваши обои и значки, с возможностью скруглённых углов.
+- **Рабочий стол**, нарисованный doremon-files, идёт вместе с Dock: ваши обои и значки, с возможностью скруглённых углов.
 - **Яркость для каждого монитора.** Windows даёт ползунок только для встроенного экрана ноутбука; в центре управления Dock
   есть ползунок для каждого монитора. Внешние мониторы настраиваются по DDC/CI, который почти все настольные мониторы
   за последние пятнадцать лет понимают по DisplayPort, HDMI и DVI. Если у монитора нет ползунка, проверьте, что DDC/CI включён
@@ -372,16 +372,16 @@ rustyfiles ведёт индекс имён локальных дисков и �
 
 ## Установка
 
-> **Скачивайте rustyfiles только из Releases этого репозитория, с [rustyfiles.com](https://rustyfiles.com), через winget, Scoop или с [SourceForge](https://sourceforge.net/projects/rustyfiles/).** rustyfiles.org и другие похожие сайты не наши: rustyfiles.org раздаёт копию со скрытым криптомайнером ([#1204](https://github.com/gelenmedya/rustyfiles/issues/1204)).
+> **Скачивайте doremon-files только из Releases этого репозитория, с [doremon-files.com](https://doremon-files.com), через winget, Scoop или с [SourceForge](https://sourceforge.net/projects/doremon-files/).** doremon-files.org и другие похожие сайты не наши: doremon-files.org раздаёт копию со скрытым криптомайнером ([#1204](https://github.com/gelenmedya/doremon-files/issues/1204)).
 
-**Windows.** [Скачайте rustyfiles-win-Setup.exe](https://github.com/gelenmedya/rustyfiles/releases/latest/download/rustyfiles-win-Setup.exe)
+**Windows.** [Скачайте doremon-files-win-Setup.exe](https://github.com/gelenmedya/doremon-files/releases/latest/download/doremon-files-win-Setup.exe)
 (около 50 МБ) и откройте его. Если Windows пишет «Windows защитила ваш ПК», нажмите **Подробнее**, затем
 **Всё равно запустить**: установщик пока не подписан кодом, а каждый релиз проверяется в
-[VirusTotal](https://www.virustotal.com) (отчёты приведены в конце заметок к релизу). rustyfiles запускается сам и есть
+[VirusTotal](https://www.virustotal.com) (отчёты приведены в конце заметок к релизу). doremon-files запускается сам и есть
 в меню «Пуск». Пароль администратора не нужен; обновления устанавливаются тихо, в фоне.
 
-**macOS (бета).** [Скачайте rustyfiles-mac.dmg](https://github.com/gelenmedya/rustyfiles/releases/latest/download/rustyfiles-mac.dmg),
-откройте его и перетащите rustyfiles в «Программы». Приложение подписано и нотариально заверено Apple, поэтому открывается
+**macOS (бета).** [Скачайте doremon-files-mac.dmg](https://github.com/gelenmedya/doremon-files/releases/latest/download/doremon-files-mac.dmg),
+откройте его и перетащите doremon-files в «Программы». Приложение подписано и нотариально заверено Apple, поэтому открывается
 как любое другое приложение для Mac.
 
 <details>
@@ -390,22 +390,22 @@ rustyfiles ведёт индекс имён локальных дисков и �
 **Через [Scoop](https://scoop.sh):**
 
 ```powershell
-scoop bucket add rustyfiles https://github.com/gelenmedya/scoop-rustyfiles
-scoop install rustyfiles/rustyfiles
+scoop bucket add doremon-files https://github.com/gelenmedya/scoop-doremon-files
+scoop install doremon-files/doremon-files
 ```
 
-**Портативная версия или ARM64:** портативный zip и установщик ARM64 (`rustyfiles-win-arm64-Setup.exe`) есть на странице
-[Releases](https://github.com/gelenmedya/rustyfiles/releases). Требуется Windows 11 (Windows 10 не проверялась).
+**Портативная версия или ARM64:** портативный zip и установщик ARM64 (`doremon-files-win-arm64-Setup.exe`) есть на странице
+[Releases](https://github.com/gelenmedya/doremon-files/releases). Требуется Windows 11 (Windows 10 не проверялась).
 Linux запланирован.
 
-**Папки и <kbd>Win</kbd>+<kbd>E</kbd> в rustyfiles:** включите Параметры › Дополнительно › Сделать файловым менеджером
+**Папки и <kbd>Win</kbd>+<kbd>E</kbd> в doremon-files:** включите Параметры › Дополнительно › Сделать файловым менеджером
 по умолчанию. Это можно отключить в любой момент.
 
-**Удаление** как у любой программы: Параметры Windows › Приложения. Всё, что изменил rustyfiles, возвращается
+**Удаление** как у любой программы: Параметры Windows › Приложения. Всё, что изменил doremon-files, возвращается
 к File Explorer.
 
-**Диалоги «Открыть» и «Сохранить» в других приложениях не работают или падают** после того, как файлы rustyfiles были удалены
-без деинсталляции (антивирус, сбой обновления)? Повторный запуск rustyfiles это исправит. Если он больше не запускается,
+**Диалоги «Открыть» и «Сохранить» в других приложениях не работают или падают** после того, как файлы doremon-files были удалены
+без деинсталляции (антивирус, сбой обновления)? Повторный запуск doremon-files это исправит. Если он больше не запускается,
 эта команда PowerShell вернёт каждому приложению стандартный диалог Windows:
 
 ```powershell
@@ -421,20 +421,20 @@ Remove-Item -Recurse "HKCU:\Software\Classes\CLSID\{DC1C5A9C-E88A-4dde-A5A1-60F8
 «Desktop development with C++» (одна зависимость, zstd, компилирует код на C).
 
 ```powershell
-git clone https://github.com/gelenmedya/rustyfiles
-cd rustyfiles
+git clone https://github.com/gelenmedya/doremon-files
+cd doremon-files
 .\scripts\install.ps1            # builds, then installs for your user
 .\scripts\install.ps1 -Default   # also makes it the default file manager
 .\scripts\install.ps1 -Uninstall
 ```
 
-`cargo run --release -p rf-app --bin rustyfiles` запускает без установки. Приложение для macOS находится в `macos/` и `crates/rf-mac`,
+`cargo run --release -p rf-app --bin doremon-files` запускает без установки. Приложение для macOS находится в `macos/` и `crates/rf-mac`,
 вне рабочей области Windows.
 
 </details>
 
 **Вопросы или идеи?** Заходите поздороваться в [Discord](https://discord.gg/K2banZ36zJ) или на
-[rustyfiles.com](https://rustyfiles.com).
+[doremon-files.com](https://doremon-files.com).
 
 ## Устройство изнутри
 
@@ -467,7 +467,7 @@ cd rustyfiles
 
 | Крейт | Что внутри |
 |---|---|
-| `crates/rf-app` | Интерфейс Windows и его две программы: `rustyfiles` и `directlook` (`src/look/`) |
+| `crates/rf-app` | Интерфейс Windows и его две программы: `doremon-files` и `directlook` (`src/look/`) |
 | `crates/rf-win` | Интеграция с Windows и оболочкой, движок файловых операций |
 | `crates/rf-core` | Модель, общая для обеих платформ: расположения, история, записи, форматы |
 | `crates/rf-archive` | Операции с архивами: просмотр, распаковка, создание, редактирование |
@@ -486,21 +486,21 @@ cd rustyfiles
 
 | Переменная | Действие |
 |---|---|
-| `RUSTYFILES_RENDERER` = `gpu`, `cpu` или `auto` | Принудительно задать, где рисуется окно |
-| `RUSTYFILES_CONFIG_DIR` = папка | Хранить настройки в другой папке (портативный режим) |
-| `RUSTYFILES_MULTI_INSTANCE=1` | Разрешить несколько копий одновременно (тесты) |
-| `RUSTYFILES_FRAME_LOG=1` | Записывать время кадров в журнал |
-| `RUSTYFILES_LOOK_TRACE=1` | Записывать тайминги DirectLook в stderr |
-| `RUSTYFILES_MUTE=1` | DirectLook воспроизводится без звука (тесты) |
+| `DOREMON_FILES_RENDERER` = `gpu`, `cpu` или `auto` | Принудительно задать, где рисуется окно |
+| `DOREMON_FILES_CONFIG_DIR` = папка | Хранить настройки в другой папке (портативный режим) |
+| `DOREMON_FILES_MULTI_INSTANCE=1` | Разрешить несколько копий одновременно (тесты) |
+| `DOREMON_FILES_FRAME_LOG=1` | Записывать время кадров в журнал |
+| `DOREMON_FILES_LOOK_TRACE=1` | Записывать тайминги DirectLook в stderr |
+| `DOREMON_FILES_MUTE=1` | DirectLook воспроизводится без звука (тесты) |
 
-Параметры хранятся в `%APPDATA%\rustyfiles\settings.toml`, параметры DirectLook — в `directlook.toml` рядом с ним.
+Параметры хранятся в `%APPDATA%\doremon-files\settings.toml`, параметры DirectLook — в `directlook.toml` рядом с ним.
 
 </details>
 
 <details>
 <summary><b>Как это сделано</b></summary>
 
-rustyfiles написан с помощью инструментов ИИ для программирования, и это не секрет. Один разработчик решает, что будет создано
+doremon-files написан с помощью инструментов ИИ для программирования, и это не секрет. Один разработчик решает, что будет создано
 и как оно должно себя вести, проверяет каждое изменение на настоящем ПК (два монитора, повседневная работа) и отбрасывает
 то, что не выдерживает проверки. ИИ пишет большую часть кода; но решает, что выходит в релиз, не он.
 
@@ -514,39 +514,39 @@ rustyfiles написан с помощью инструментов ИИ для
 - **Код.** Весь он здесь, под лицензией MIT, чтобы его читать и оценивать.
 
 Почему Rust: файловый менеджер должен оставаться быстрым при 100,000 файлов в папке и никогда не терять ничьи данные.
-Rust даёт скорость без сборщика мусора и отсекает целые классы сбоев до выпуска. rustyfiles — новое приложение,
+Rust даёт скорость без сборщика мусора и отсекает целые классы сбоев до выпуска. doremon-files — новое приложение,
 написанное с нуля, а не переписанный Explorer; он работает рядом с Explorer и ничего в Windows на диске не меняет.
 
 </details>
 
 ## Статус
 
-rustyfiles молод, а его автор пользуется им каждый день вместо Explorer. Приложение для macOS — первая бета на том же ядре,
+doremon-files молод, а его автор пользуется им каждый день вместо Explorer. Приложение для macOS — первая бета на том же ядре,
 а Linux выйдет после неё. Отчёты об ошибках и pull request'ы приветствуются.
 
 ## Где представлен
 
-- [AlternativeTo](https://alternativeto.net/software/rustyfiles/about/), как альтернатива File Explorer
+- [AlternativeTo](https://alternativeto.net/software/doremon-files/about/), как альтернатива File Explorer
 - [Awesome GPUI](https://github.com/zed-industries/awesome-gpui#productivity), в разделе Productivity
 - [Awesome Rust](https://github.com/rust-unofficial/awesome-rust#file-manager), в разделе File manager
 - [Scoop](https://scoop.sh), из собственного бакета (см. [Установка](#установка))
 
 ## Спонсоры
 
-rustyfiles бесплатен и останется бесплатным. Эти люди поддерживают его разработку через [GitHub Sponsors](https://github.com/sponsors/gelenmedya) и [Buy Me a Coffee](https://buymeacoffee.com/ozerguzel). Спасибо!
+doremon-files бесплатен и останется бесплатным. Эти люди поддерживают его разработку через [GitHub Sponsors](https://github.com/sponsors/gelenmedya) и [Buy Me a Coffee](https://buymeacoffee.com/ozerguzel). Спасибо!
 
 - [mul0095](https://github.com/mul0095)
 - [nqt-mnm](https://github.com/nqt-mnm)
 
 ## Благодарности
 
-rustyfiles опирается на труд других людей и по пути позаимствовал много идей.
+doremon-files опирается на труд других людей и по пути позаимствовал много идей.
 
 [Files](https://github.com/files-community/Files) показал, каким может быть современный файловый менеджер для Windows.
 Его набор функций стал нашим списком проверок, его параметры и раскладка повлияли на наши, а его подход к замене Explorer
 в роли файлового менеджера по умолчанию направлял наш. Спасибо сообществу Files.
 
-[GPUI](https://gpui.rs), UI-фреймворк редактора [Zed](https://github.com/zed-industries/zed), рисует каждый пиксель rustyfiles
+[GPUI](https://gpui.rs), UI-фреймворк редактора [Zed](https://github.com/zed-industries/zed), рисует каждый пиксель doremon-files
 в Windows на GPU и делает возможным окно такой скорости. Спасибо команде Zed за то, что создала его и поделилась им,
 а также [Longbridge](https://github.com/longbridge/gpui-kit) за gpui-kit, компоненты, на которых мы строим.
 

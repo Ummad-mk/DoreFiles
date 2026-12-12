@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>rustyfiles</string>
+	<string>doremon-files</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -97,11 +97,11 @@
 		</dict>
 	</array>
 	<key>CFBundleExecutable</key>
-	<string>RustyFiles</string>
+	<string>DoremonFiles</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.rustyfiles.mac</string>
+	<string>com.doremon-files.mac</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleLocalizations</key>
@@ -157,7 +157,7 @@
 		<string>zh-Hant</string>
 	</array>
 	<key>CFBundleName</key>
-	<string>rustyfiles</string>
+	<string>doremon-files</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -170,12 +170,12 @@
 	<string>26.0</string>
 	<key>NSBonjourServices</key>
 	<array>
-		<string>_rustyfiles._udp</string>
+		<string>_doremon-files._udp</string>
 	</array>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Ferry finds rustyfiles on your other devices on this network, to send files to them.</string>
+	<string>Ferry finds doremon-files on your other devices on this network, to send files to them.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSSupportsAutomaticTermination</key>

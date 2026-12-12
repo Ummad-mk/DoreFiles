@@ -1664,7 +1664,7 @@ pub mod single_instance {
     pub struct Presence;
 
     pub fn session_id() -> u32 { 0 }
-    pub fn instance_name() -> String { "rustyfiles".into() }
+    pub fn instance_name() -> String { "doremon-files".into() }
     pub fn announce(_what: &str) -> Option<Presence> { Some(Presence) }
     pub fn is_announced(_what: &str) -> bool { false }
     pub fn wait_until_gone(_what: &str) -> bool { true }

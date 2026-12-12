@@ -1,4 +1,4 @@
-//! Settings > Eklentiler: the add-ons rustyfiles can install (`addons.rs`), each with its version, licence and source, and Install,
+//! Settings > Eklentiler: the add-ons doremon-files can install (`addons.rs`), each with its version, licence and source, and Install,
 //! Update and Remove. The list is read when the page is first shown (and with "Yeniden dene" after a failure); an install runs on a
 //! thread of its own and says how far it is.
 //!
@@ -137,8 +137,8 @@ pub fn update_waiting() -> Option<String> {
     WAITING.lock().ok()?.first().map(|i| format!("{} {}", i.name, i.version))
 }
 
-/// Starts the background checks for add-on updates. (A test copy with its own `RUSTYFILES_CONFIG_DIR` has its own add-ons there,
-/// so it checks and updates only those; `RUSTYFILES_ADDONS_MANIFEST` gives it a list of its own.)
+/// Starts the background checks for add-on updates. (A test copy with its own `DOREMON_FILES_CONFIG_DIR` has its own add-ons there,
+/// so it checks and updates only those; `DOREMON_FILES_ADDONS_MANIFEST` gives it a list of its own.)
 pub fn start_checks(cx: &mut App) {
     cx.spawn(async move |cx| {
         cx.background_executor().timer(std::time::Duration::from_secs(30)).await;
@@ -433,7 +433,7 @@ pub fn page(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
         div()
             .text_sm()
             .text_color(p.text_secondary)
-            .child(t!("Eklentiler rustyfiles'a ayrı programlar olarak eklenir: yalnızca siz kurunca indirilir, rustyfiles'ın listesindeki parmak iziyle (SHA-256) denetlenir ve istediğiniz zaman kaldırılır."))
+            .child(t!("Eklentiler doremon-files'a ayrı programlar olarak eklenir: yalnızca siz kurunca indirilir, doremon-files'ın listesindeki parmak iziyle (SHA-256) denetlenir ve istediğiniz zaman kaldırılır."))
             .into_any_element(),
     ];
     let st = state(cx);
@@ -515,9 +515,10 @@ pub fn page(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
                     && let Some(exe) = addons::program(&id)
                 {
                     row = row.child(button(SharedString::from(format!("addon-open-{id}")), p, t!("Aç"), move |_, cx| {
-                        // (the add-on takes rustyfiles' theme and language for its first frame: HyperTask's README)
+                        // (the add-on takes doremon-files' theme and language for its first frame: HyperTask's README)
                         let s = cx.global::<crate::settings::Settings>();
                         let theme = match s.theme {
+                            crate::settings::ThemePref::Doremon => "doremon",
                             crate::settings::ThemePref::System => "system",
                             crate::settings::ThemePref::Light => "light",
                             crate::settings::ThemePref::Dark => "dark",

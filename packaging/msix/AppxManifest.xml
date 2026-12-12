@@ -22,7 +22,7 @@
   <Identity Name="{{NAME}}" Publisher="{{PUBLISHER}}" Version="{{VERSION}}" ProcessorArchitecture="{{ARCH}}" />
 
   <Properties>
-    <DisplayName>rustyfiles</DisplayName>
+    <DisplayName>doremon-files</DisplayName>
     <PublisherDisplayName>{{PUBLISHER_DISPLAY}}</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
@@ -86,9 +86,9 @@
   </Resources>
 
   <Applications>
-    <Application Id="rustyfiles" Executable="rustyfiles.exe" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="doremon-files" Executable="doremon-files.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="rustyfiles"
+        DisplayName="doremon-files"
         Description="A fast file manager for Windows, written in Rust."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
@@ -96,16 +96,16 @@
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
       </uap:VisualElements>
       <Extensions>
-        <!-- "rustyfiles" in Run, a terminal or a shortcut starts the packaged app -->
-        <uap3:Extension Category="windows.appExecutionAlias" Executable="rustyfiles.exe" EntryPoint="Windows.FullTrustApplication">
+        <!-- "doremon-files" in Run, a terminal or a shortcut starts the packaged app -->
+        <uap3:Extension Category="windows.appExecutionAlias" Executable="doremon-files.exe" EntryPoint="Windows.FullTrustApplication">
           <uap3:AppExecutionAlias>
-            <desktop:ExecutionAlias Alias="rustyfiles.exe" />
+            <desktop:ExecutionAlias Alias="doremon-files.exe" />
           </uap3:AppExecutionAlias>
         </uap3:Extension>
         <!-- "Start with Windows" for the packaged app (the Run key would land in the package's private registry); off until the
              user turns it on -->
-        <uap5:Extension Category="windows.startupTask" Executable="rustyfiles.exe" EntryPoint="Windows.FullTrustApplication">
-          <uap5:StartupTask TaskId="rustyfilesStartup" Enabled="false" DisplayName="rustyfiles" />
+        <uap5:Extension Category="windows.startupTask" Executable="doremon-files.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap5:StartupTask TaskId="doremonFilesStartup" Enabled="false" DisplayName="doremon-files" />
         </uap5:Extension>
       </Extensions>
     </Application>

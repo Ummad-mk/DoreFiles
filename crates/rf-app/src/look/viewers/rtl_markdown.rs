@@ -1,4 +1,4 @@
-//! Right-to-left paragraphs, headings and lists of a Markdown text (Hebrew, Arabic, Persian), drawn by rustyfiles instead of
+//! Right-to-left paragraphs, headings and lists of a Markdown text (Hebrew, Arabic, Persian), drawn by doremon-files instead of
 //! the toolkit's text view.
 //!
 //! WHY: the toolkit lays every paragraph out with a left-to-right base direction and left alignment, so a Hebrew sentence ended
