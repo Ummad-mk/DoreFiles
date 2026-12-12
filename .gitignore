@@ -1,0 +1,12 @@
+/target
+*.pdb
+/.claude/
+.superpowers/
+/notes/
+/doremon-filescom/
+/macos/.build/
+/macos/build/
+/macos/Sources/DoremonFiles/Generated/
+/macos/Sources/rf_macFFI/include/
+/crates/rf-mac/target/
+/.agent-screenshots/
