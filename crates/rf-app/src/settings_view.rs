@@ -2687,7 +2687,7 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
                 p,
                 s.theme,
                 vec![
-                    (ThemePref::Doremon, t!("Doremon Files").into()),
+                    (ThemePref::Doremon, t!("DoreFiles").into()),
                     (ThemePref::System, t!("Sistem ayarını kullan").into()),
                     (ThemePref::Light, crate::i18n::tx("Açık", "Light").into()),
                     (ThemePref::Dark, t!("Koyu").into()),
@@ -2736,6 +2736,82 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
             ),
         )),
         (ag(AppearanceGroup::Theme), accent_card(p, s)),
+        (ag(AppearanceGroup::Mascot), card(
+            p,
+            L::Sparkles,
+            t!("Mascot visible"),
+            Some(t!("Show the floating Doremon mascot in the corner of the file list.")),
+            sw("mascot-visible", p, s.mascot_visible, |s, v| s.mascot_visible = v),
+        )),
+        (ag(AppearanceGroup::Mascot), card(
+            p,
+            L::Flame,
+            t!("Spicy mode"),
+            Some(t!("Use bolder, spicier mascot lines from data/mascot_lines_spicy.json.")),
+            sw("mascot-spicy", p, s.mascot_spicy, |s, v| s.mascot_spicy = v),
+        )),
+        (ag(AppearanceGroup::Mascot), card(
+            p,
+            L::Volume2,
+            t!("Bell sound"),
+            Some(t!("Play a short bell chime on mascot and UI interactions.")),
+            sw("mascot-sound", p, s.mascot_sound, |s, v| s.mascot_sound = v),
+        )),
+        (ag(AppearanceGroup::Mascot), card(
+            p,
+            L::SlidersHorizontal,
+            t!("Bell volume"),
+            None,
+            {
+                let vol = (s.mascot_volume * 100.0).round().clamp(0.0, 100.0) as u8;
+                let spec = SliderSpec {
+                    id: 99,
+                    max: 100,
+                    big: 10,
+                    get: std::rc::Rc::new(|cx| (cx.global::<Settings>().mascot_volume * 100.0).round().clamp(0.0, 100.0) as u8),
+                    apply: std::rc::Rc::new(|v, cx| settings::update_live(cx, |s| s.mascot_volume = f32::from(v) / 100.0)),
+                    release: None,
+                };
+                let focus = cx.focus_handle();
+                let dragging = slider_dragged(cx, 99);
+                h_flex()
+                    .gap_2()
+                    .items_center()
+                    .child(slider_for(spec, p, vol, focus, dragging))
+                    .child(div().w(px(36.)).text_xs().text_color(p.text_secondary).child(format!("{vol}%")))
+                    .into_any_element()
+            },
+        )),
+        (ag(AppearanceGroup::Mascot), card(
+            p,
+            L::Bell,
+            t!("Bell mode"),
+            None,
+            dropdown(
+                "mascot-bell-mode",
+                p,
+                s.mascot_bell_mode,
+                vec![
+                    (crate::mascot_sound::BellMode::EveryClick, t!("Bell on every click").into()),
+                    (crate::mascot_sound::BellMode::MascotAndToggles, t!("Bell only on mascot & toggles").into()),
+                ],
+                |s, v| s.mascot_bell_mode = v,
+            ),
+        )),
+        (ag(AppearanceGroup::Mascot), card(
+            p,
+            L::Sparkles,
+            t!("Reduce motion"),
+            Some(t!("Disable mascot shake, blink, and bell wiggle animations (also respects OS setting).")),
+            sw("mascot-reduce-motion", p, s.mascot_reduce_motion, |s, v| s.mascot_reduce_motion = v),
+        )),
+        (ag(AppearanceGroup::Mascot), card(
+            p,
+            L::RotateCcw,
+            t!("Reset line history"),
+            Some(t!("Clear seen mascot lines and per-session drive warnings.")),
+            button("mascot-reset-history", p, t!("Reset"), |_, _| crate::mascot::reset_history()),
+        )),
         (ag(AppearanceGroup::Tabs), card(
             p,
             L::AppWindow,
@@ -3579,6 +3655,7 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum AppearanceGroup {
     Theme,
+    Mascot,
     Text,
     Window,
     Tabs,
@@ -3600,7 +3677,7 @@ impl AppearanceGroup {
     /// The sub-page a heading's settings are on now.
     fn sub(self) -> Sub {
         match self {
-            Self::Theme | Self::Text => Sub::AppearanceTheme,
+            Self::Theme | Self::Mascot | Self::Text => Sub::AppearanceTheme,
             Self::Window => Sub::AppearanceWindow,
             Self::Tabs => Sub::Tabs,
             Self::Toolbar => Sub::AppearanceBars,
@@ -3611,11 +3688,12 @@ impl AppearanceGroup {
         }
     }
 
-    const ALL: [AppearanceGroup; 9] = [Self::Theme, Self::Text, Self::Window, Self::Tabs, Self::Toolbar, Self::Sidebar, Self::Files, Self::Preview, Self::Home];
+    const ALL: [AppearanceGroup; 10] = [Self::Theme, Self::Mascot, Self::Text, Self::Window, Self::Tabs, Self::Toolbar, Self::Sidebar, Self::Files, Self::Preview, Self::Home];
 
     fn title(self) -> &'static str {
         match self {
             Self::Theme => t!("Tema"),
+            Self::Mascot => t!("Mascot"),
             Self::Text => t!("Yazı"),
             Self::Window => t!("Pencere"),
             Self::Tabs => t!("Sekmeler"),

@@ -467,9 +467,25 @@ pub fn glass_bar_wash(surface: u8) -> f32 {
     0.40 + 0.30 * f32::from(surface.min(100)) / 100.0
 }
 
-/// Icon tint per file category (SwiftUI-style colored symbols).
+/// Icon tint per file category (SwiftUI-style colored symbols, with Doraemon palette in Doremon theme).
 pub fn kind_color(cat: crate::icons::Category, dark: bool) -> Hsla {
     use crate::icons::Category::*;
+    if crate::settings::theme_override() == crate::settings::ThemePref::Doremon {
+        let c = match cat {
+            Folder => if dark { 0xF6C445 } else { 0xE5A317 },
+            Image => if dark { 0xF48FB1 } else { 0xD95380 },
+            Video => if dark { 0xFF7A85 } else { 0xC81E2B },
+            Audio => if dark { 0xF6C445 } else { 0xD48A00 },
+            Archive | Code => if dark { 0x4DD0C4 } else { 0x1A9E92 },
+            Document => if dark { 0x3DB4FF } else { 0x0074C2 },
+            Spreadsheet => if dark { 0x4DD0C4 } else { 0x1A9E92 },
+            Pdf => if dark { 0xFF7A85 } else { 0xC81E2B },
+            Executable => if dark { 0x7EC8FF } else { 0x005FB8 },
+            Text => if dark { 0xA8B6C8 } else { 0x4A586B },
+            Other => if dark { 0x7E8FA6 } else { 0x66758A },
+        };
+        return hex(c);
+    }
     let c = match cat {
         Folder => 0xF2B33D,
         Image => 0xAF52DE,

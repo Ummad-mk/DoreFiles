@@ -238,6 +238,7 @@ pub struct Workspace {
     bulk: Option<Entity<crate::bulk_rename::BulkRename>>,
     /// Last window title / session snapshot we pushed (avoid redundant work every frame).
     last_title: String,
+    mascot_ui: crate::mascot_view::MascotUiState,
     /// Tab strip scrolling (many tabs): keeps the active tab in view.
     tab_scroll: ScrollHandle,
     sidebar_scroll_hovered: bool,
@@ -1439,6 +1440,7 @@ impl Workspace {
             palette: None,
             bulk: None,
             last_title: String::new(),
+            mascot_ui: crate::mascot_view::MascotUiState::default(),
             tab_scroll: ScrollHandle::new(),
             sidebar_scroll_hovered: false,
             sidebar_edge: 0,
@@ -8037,6 +8039,12 @@ impl Drop for Workspace {
     }
 }
 
+impl crate::mascot_view::MascotHost for Workspace {
+    fn mascot_ui(&mut self) -> &mut crate::mascot_view::MascotUiState {
+        &mut self.mascot_ui
+    }
+}
+
 impl Render for Workspace {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         {
@@ -8421,7 +8429,7 @@ impl Render for Workspace {
         });
         // Taskbar title follows the active folder. With a plain hyphen, as Windows' own titles have ("Downloads - File Explorer");
         // the em dash was the odd one out on the taskbar and in Alt+Tab (discussion 861).
-        let title = format!("{} - doremon-files", self.active_tab().read(cx).title(cx));
+        let title = format!("{} - DoreFiles", self.active_tab().read(cx).title(cx));
         if title != self.last_title {
             window.set_window_title(&title);
             self.last_title = title;
@@ -8674,6 +8682,10 @@ impl Render for Workspace {
         };
         let bottom_pane = self.preview_bottom_pane(preview_dock::BottomFrame { bottom: preview_bottom, shown: pane_shown, stacked: preview_stacked, side_w: content_side_used, viewport_h }, &p, cx);
         // the file list's slot, and the row that holds it with the shelf and the preview pane (at the right, or under them)
+        let mascot_overlay = {
+            let s = cx.global::<crate::settings::Settings>();
+            crate::mascot_view::render_overlay(self, &p, s.mascot_visible, s.mascot_reduce_motion, cx)
+        };
         let list_slot = div()
             .flex_1()
             .min_w_0()
@@ -8682,7 +8694,8 @@ impl Render for Workspace {
             // Drop a tab here: it moves into a new window.
             .drag_over::<TabDrag>(move |s, _, _, _| s.bg(p.selection))
             .on_drop(cx.listener(|this, d: &TabDrag, window, cx| this.detach_tab(d.ix, window, cx)))
-            .child(content);
+            .child(content)
+            .children(mascot_overlay);
         let main_row: AnyElement = if preview_bottom {
             self.preview_bottom_row(list_slot, shelf, bottom_pane, cx)
         } else {
@@ -8695,16 +8708,19 @@ impl Render for Workspace {
             // between the filter and list do not lose the press state.
             .capture_key_up(cx.listener(|this, ev: &KeyUpEvent, _, _| this.parent_backspace.release(&ev.keystroke)))
             // (and on any click in the window: issue 80)
-            .capture_any_mouse_down(|_, _, _| rf_win::dnd::sweep_drag_images())
-            // A press on the title bar starts a text selection (the toolkit's selection listens to every press of the window), and
-            // Windows' own move loop then takes the release, so the selection went on with the button up: moving over Settings' text
-            // selected it until the next click (a Discord report, 2026-12-10). A move with no button held ends such a selection; with
-            // none going on it costs nothing.
-            .on_mouse_move(|ev: &MouseMoveEvent, window, cx| {
+            .capture_any_mouse_down(|_, _, _| {
+                rf_win::dnd::sweep_drag_images();
+                crate::mascot::emit(crate::mascot::MascotEvent::UserActivity);
+                crate::mascot_sound::play(crate::mascot_sound::BellTrigger::UiClick);
+            })
+            .on_mouse_move(cx.listener(|this, ev: &MouseMoveEvent, window, cx| {
                 if ev.pressed_button.is_none() {
                     base::TextSelection::end(window, cx);
+                    this.mascot_ui.on_mouse_up();
+                } else if this.mascot_ui.on_mouse_move(ev.position) {
+                    cx.notify();
                 }
-            })
+            }))
             // a tab let go of outside the window goes into the window under the pointer, or into a new one (issue 305; the capture
             // phase's listeners run only for a pointer over the element, this one for a pointer outside it)
             .on_mouse_up_out(MouseButton::Left, cx.listener(|this, ev: &MouseUpEvent, window, cx| this.tab_released_outside(ev, window, cx)))

@@ -746,6 +746,11 @@ impl FolderView {
         if paths.is_empty() {
             return;
         }
+        crate::mascot::emit(if permanent {
+            crate::mascot::MascotEvent::DestructiveWarn { action: "delete".into() }
+        } else {
+            crate::mascot::MascotEvent::Delete { permanent: false }
+        });
         if rf_win::ftp::is_ftp(&paths[0]) {
             self.delete_on_ftp(paths, window, cx);
             return;

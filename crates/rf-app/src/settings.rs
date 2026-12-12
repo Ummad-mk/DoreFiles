@@ -958,6 +958,12 @@ pub struct Settings {
     pub first_start_ms: i64,
     pub starts: u32,
     pub star_asked: bool,
+    pub mascot_visible: bool,
+    pub mascot_spicy: bool,
+    pub mascot_sound: bool,
+    pub mascot_volume: f32,
+    pub mascot_bell_mode: crate::mascot_sound::BellMode,
+    pub mascot_reduce_motion: bool,
     /// The "buy me a coffee" strip, now and then: not before this time (Unix ms; 0 = by the
     /// first-start rule), never again once turned off, and how many times it was answered (its
     /// message changes each time).
@@ -1788,6 +1794,12 @@ impl Default for Settings {
             first_start_ms: 0,
             starts: 0,
             star_asked: false,
+            mascot_visible: true,
+            mascot_spicy: false,
+            mascot_sound: true,
+            mascot_volume: 0.30,
+            mascot_bell_mode: crate::mascot_sound::BellMode::EveryClick,
+            mascot_reduce_motion: false,
             donate_next_ms: 0,
             donate_never: false,
             donate_seen: 0,
@@ -2628,6 +2640,13 @@ impl Settings {
             PlainDrag::Copy => 2,
         });
         rf_win::embedded_thumb::set_enabled(self.own_thumbnails);
+        crate::mascot::set_spicy(self.mascot_spicy);
+        crate::mascot_sound::set_enabled(self.mascot_sound);
+        crate::mascot_sound::set_volume(self.mascot_volume);
+        crate::mascot_sound::set_bell_mode(self.mascot_bell_mode);
+        if self.mascot_sound {
+            crate::mascot_sound::preload();
+        }
         let wanted_dark = match self.theme {
             ThemePref::System | ThemePref::Doremon => None,
             ThemePref::Light => Some(false),

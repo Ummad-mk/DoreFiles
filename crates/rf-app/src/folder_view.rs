@@ -2593,6 +2593,7 @@ impl FolderView {
                 .map(|d| (file.clone(), d));
             self.loading = true;
             self.load_started = Instant::now();
+            crate::mascot::emit(crate::mascot::MascotEvent::LoadingStart);
             let generation = self.generation;
             let cancel = self.cancel.clone();
             let (tx, mut rx) = mpsc::unbounded::<Msg>();
@@ -2633,6 +2634,7 @@ impl FolderView {
         if let Location::Shell { parsing, .. } = self.location().clone() {
             self.loading = true;
             self.load_started = Instant::now();
+            crate::mascot::emit(crate::mascot::MascotEvent::LoadingStart);
             let generation = self.generation;
             let cancel = self.cancel.clone();
             let (tx, mut rx) = mpsc::unbounded::<Msg>();
@@ -2702,6 +2704,7 @@ impl FolderView {
             let paths = cx.global::<crate::tags::Tags>().0.paths_with(id);
             self.loading = true;
             self.load_started = Instant::now();
+            crate::mascot::emit(crate::mascot::MascotEvent::LoadingStart);
             let generation = self.generation;
             let (tx, mut rx) = mpsc::unbounded::<Msg>();
             std::thread::spawn(move || {
@@ -2743,6 +2746,7 @@ impl FolderView {
                 Some(p) => p.to_path_buf(),
                 None => {
                     self.loading = false;
+                    crate::mascot::emit(crate::mascot::MascotEvent::LoadingEnd);
                     cx.notify();
                     return;
                 }
@@ -2751,6 +2755,7 @@ impl FolderView {
         if !soft {
             self.loading = true;
             self.load_started = Instant::now();
+            crate::mascot::emit(crate::mascot::MascotEvent::LoadingStart);
         }
         let generation = self.generation;
         let cancel = self.cancel.clone();
@@ -3078,6 +3083,7 @@ impl FolderView {
                 Msg::Done(r) => {
                     done = true;
                     self.loading = false;
+                    crate::mascot::emit(crate::mascot::MascotEvent::LoadingEnd);
                     // (grouped by tag: the new listing's folders' Windows tags, issue 655)
                     self.read_windows_tags(cx);
                     // what the kept list showed and the new listing did not find is gone now (not when the listing failed or stopped)
@@ -8294,6 +8300,7 @@ impl FolderView {
         let body: AnyElement = if let Some(err) = &self.error {
             empty_state(p, L::TriangleAlert, crate::i18n::td(err), t!("Klasör açılamadı")).into_any_element()
         } else if shown == 0 && self.loading && self.load_started.elapsed() >= SLOW_LOAD {
+            crate::mascot::emit(crate::mascot::MascotEvent::LoadingSlow);
             let text = self.search_stage.map_or_else(|| t!("Yükleniyor…").to_string(), |s| s.text().to_string());
             empty_state(p, L::LoaderCircle, text, "").into_any_element()
         } else if shown == 0 && !self.loading {
@@ -8931,7 +8938,11 @@ impl FolderView {
                                             .text_xs()
                                             .text_color(p.text_secondary)
                                             .child(div().min_w_0().overflow_hidden().text_ellipsis().child(if d.total > 0 { format!("{} {} / {}", format::size(d.free), t!("boş"), format::size(d.total)) } else { String::new() }))
-                                            .when(d.total > 0, |r| r.child(div().flex_shrink_0().child(format!("{}%", (frac * 100.).round() as u32)))),
+                                            .when(d.total > 0, |r| {
+                                                let pct = (frac * 100.).round() as u8;
+                                                crate::mascot::record_drive_usage(&format!("{}:", d.letter), pct);
+                                                r.child(div().flex_shrink_0().child(format!("{pct}%")))
+                                            }),
                                     ),
                             )
                             // where the space goes, as its own tab (the card itself opens the drive)
