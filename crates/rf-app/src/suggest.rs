@@ -360,6 +360,22 @@ fn open_default_apps() {
 }
 
 fn turn(item: Item, on: bool, cx: &mut App) {
+    let mascot_id = match item {
+        Item::FileManager => "open_folders",
+        Item::CatchExplorer => "catch_explorer",
+        Item::Dock => "dock",
+        Item::Glass => "hyperglass",
+        Item::Archives => "open_archives",
+        Item::StartWithWindows => "start_with_windows",
+        Item::Admin => "admin_features",
+        Item::Dialogs => "file_dialogs",
+        Item::Background => "run_in_background",
+    };
+    crate::mascot::emit(if on {
+        crate::mascot::MascotEvent::ToggleOn { id: mascot_id.into() }
+    } else {
+        crate::mascot::MascotEvent::ToggleOff { id: mascot_id.into() }
+    });
     match item {
         Item::FileManager => in_background(cx, move || {
             let classes = rf_win::default_fm::CLASSES;
