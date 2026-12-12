@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assests/doremon-files.png" alt="Doremon Files logo" width="140">
+  <img src="assests/doremon-files.png" alt="DoreFiles logo" width="140">
 </p>
 
-<h1 align="center">Doremon Files</h1>
+<h1 align="center">DoreFiles</h1>
 
 <p align="center">
-  <b>A blazing-fast Windows file manager in Rust — now with a Doraemon-inspired identity and default theme.</b><br>
+  <b>A blazing-fast Windows file manager in Rust — with a Doraemon-inspired theme, custom icons, and offline mascot.</b><br>
   Tabs, dual panes, archives that open like folders, and instant preview on <kbd>Space</kbd>.
 </p>
 
@@ -17,14 +17,15 @@
 
 ---
 
-## What's New in v1.0.0
+## What's New in v1.1.0
 
-- **Doremon Files Default Theme**: Built-in `Doremon Files` theme (`ThemePref::Doremon`) set as the default out of the box, adapting automatically to Windows Light and Dark mode:
+- **DoreFiles Default Theme**: Built-in `DoreFiles` theme (`ThemePref::Doremon`) set as the default out of the box, adapting automatically to Windows Light and Dark mode:
   - **Doraemon Blue** (`#0074C2` light / `#3DB4FF` dark) for active selections, focus rings, and primary accents
   - **4D Pocket White / Midnight Pocket** (`#FAFBFD` / `#161E2B`) for calm, glare-free file lists
   - **Collar Crimson** (`#C81E2B` / `#FF7A85`) for destructive actions and alerts
   - **Ink Charcoal** (`#151D28` / `#EFF4FA`) typography, verified for **WCAG AA/AAA** contrast
-- **Custom Doremon Files App Logo & Icon**: Bundled multi-resolution `.ico` (`16px`–`256px`), `.png`, and `.svg` logo assets embedded directly into `doremon-files.exe`.
+- **Custom DoreFiles App Logo & Icon**: Bundled multi-resolution `.ico` (`16px`–`256px`), `.png`, and `.svg` logo assets embedded directly into `doremon-files.exe`.
+- **Offline Doraemon Mascot & Bell Sound**: Draggable mascot in the corner with 30+ click roasts, spinning bamboo-copter loader, Quick Setup gadget reactions, and pitch-varied bell chimes (`Settings → Appearance → Mascot`).
 
 ## Core Features
 

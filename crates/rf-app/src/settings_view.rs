@@ -2687,7 +2687,7 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
                 p,
                 s.theme,
                 vec![
-                    (ThemePref::Doremon, t!("Doremon Files").into()),
+                    (ThemePref::Doremon, t!("DoreFiles").into()),
                     (ThemePref::System, t!("Sistem ayarını kullan").into()),
                     (ThemePref::Light, crate::i18n::tx("Açık", "Light").into()),
                     (ThemePref::Dark, t!("Koyu").into()),

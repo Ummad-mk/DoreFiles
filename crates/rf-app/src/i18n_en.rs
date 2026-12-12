@@ -3130,7 +3130,7 @@ pub const EN: &[(&str, &str)] = &[
     ("Sign-in cancelled. Refresh to try again.", "Sign-in cancelled. Refresh to try again."),
     ("SFTP connection", "SFTP connection"),
     ("invalid SFTP address", "invalid SFTP address"),
-    ("Doremon Files", "Doremon Files"),
+    ("DoreFiles", "DoreFiles"),
     ("Mascot", "Mascot"),
     ("Mascot visible", "Mascot visible"),
     ("Show the floating Doremon mascot in the corner of the file list.", "Show the floating Doremon mascot in the corner of the file list."),
