@@ -63,6 +63,7 @@ mod last_window;
 mod launch_prefetch;
 mod logfile;
 mod mascot;
+mod mascot_sound;
 mod layouts;
 pub mod look;
 mod image_cache;

@@ -362,6 +362,7 @@ impl MascotController {
         }
         match &event {
             MascotEvent::Click => {
+                crate::mascot_sound::play(crate::mascot_sound::BellTrigger::Mascot);
                 self.click_times.push_back(now);
                 while self.click_times.front().is_some_and(|t| now.duration_since(*t) > Duration::from_secs(3)) {
                     self.click_times.pop_front();
@@ -386,11 +387,13 @@ impl MascotController {
                 self.show_bubble(text, None, false, now);
             }
             MascotEvent::ToggleOn { id } => {
+                crate::mascot_sound::play(crate::mascot_sound::BellTrigger::Toggle);
                 self.state = MascotState::Happy;
                 let text = self.picker.pick_toggle(id, true);
                 self.show_bubble(text, Some("gadget_on"), false, now);
             }
             MascotEvent::ToggleOff { id } => {
+                crate::mascot_sound::play(crate::mascot_sound::BellTrigger::Toggle);
                 self.state = MascotState::PocketRummage;
                 let text = self.picker.pick_toggle(id, false);
                 self.show_bubble(text, Some("gadget_off"), false, now);
